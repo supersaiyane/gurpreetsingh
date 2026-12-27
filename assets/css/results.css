@@ -89,7 +89,10 @@ select {font-weight:500;line-height:1.5;font-family:inherit;font-size:15px;color
 
 /* Career and selected public work */
 .hero h1 {font-size:clamp(44px,5.6vw,84px)}
-.hero .byline {flex-wrap:wrap;row-gap:6px}
+.hero .byline {flex-wrap:wrap;gap:6px clamp(5px,.8vw,12px)}
+.about-line {margin-top:24px;max-width:24ch;font-size:clamp(24px,2.35vw,35px);line-height:1.2;letter-spacing:-.045em;font-weight:600;color:var(--blue);text-wrap:balance}
+.about-story a {color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.about-story a:hover {color:var(--ink)}
 .career-intro>p:not(.label),.writing-intro,.lab-intro {margin-top:24px;max-width:44ch}
 .career-intro>p+p:not(.label) {margin-top:14px}
 .career-intro .plain {margin-top:28px;color:var(--blue)}
@@ -141,7 +144,7 @@ select {font-weight:500;line-height:1.5;font-family:inherit;font-size:15px;color
   #projects .btn {font-size:14px;padding-inline:14px}
 }
 @media(max-width:380px){
-  .hero .byline {font-size:11px;gap:4px}
+  .hero .byline {font-size:clamp(10px,3.08vw,11.7px);gap:4px}
   .hero .byline:before {display:none}
 }
 
@@ -157,7 +160,6 @@ select {font-weight:500;line-height:1.5;font-family:inherit;font-size:15px;color
 .rec-heading {min-width:0}
 .rec-link {margin-top:24px;color:var(--blue)}
 .rec-link:hover {text-decoration:underline;text-underline-offset:4px}
-p.rec-context {margin-top:12px;max-width:42ch;font-size:14px;line-height:1.5}
 #quotes time {display:inline-block;margin-left:12px;color:var(--body);font:12px/1.5 var(--mono)}
 #quotes .rec-initials {display:grid;place-items:center;background:#e9edff;color:var(--blue);border-radius:50%;width:52px;height:52px;flex:none}
 #quotes blockquote {white-space:pre-line}
@@ -172,7 +174,6 @@ p.rec-context {margin-top:12px;max-width:42ch;font-size:14px;line-height:1.5}
   .rec-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
   .rec-controls {grid-column:1;grid-row:2}
   .rec-link {grid-column:2;grid-row:2;margin:0;justify-self:end}
-  p.rec-context {grid-column:1/-1;margin:0;max-width:65ch}
   .rec-controls:not([hidden]) {margin-top:0;gap:12px}
 }
 @media(prefers-reduced-motion:no-preference){
