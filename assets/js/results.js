@@ -114,3 +114,46 @@
   }
   filters.hidden = false;
 })();
+
+(() => {
+  const carousel = document.querySelector('.recommendations');
+  const track = carousel.querySelector('#quotes');
+  const slides = Array.from(track.children);
+  const count = carousel.querySelector('#quote-number');
+  const format = value => String(value).padStart(2, '0');
+  let index = 0;
+
+  function move(step) {
+    index = (index + step + slides.length) % slides.length;
+    if (step) track.dataset.direction = step > 0 ? 'next' : 'prev';
+    slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== index)));
+    count.textContent = format(index + 1) + ' / ' + format(slides.length);
+  }
+
+  carousel.querySelector('#prev-quote').addEventListener('click', () => move(-1));
+  carousel.querySelector('#next-quote').addEventListener('click', () => move(1));
+  carousel.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+
+  let start = null;
+  track.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  track.addEventListener('touchcancel', () => { start = null; });
+  track.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  move(0);
+  track.dataset.ready = '';
+  carousel.querySelector('.rec-controls').hidden = false;
+})();

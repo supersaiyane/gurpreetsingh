@@ -144,3 +144,29 @@ select {font-weight:500;line-height:1.5;font-family:inherit;font-size:15px;color
   .hero .byline {font-size:11px;gap:4px}
   .hero .byline:before {display:none}
 }
+
+/* The four excerpts share a grid cell to keep the footer still on slide changes. */
+.recommendations {grid-column:1/-1;margin-top:clamp(40px,5vw,74px);padding-top:clamp(28px,3.5vw,54px);border-top:1px solid var(--line)}
+.rec-controls:not([hidden]) {display:flex;align-items:center;gap:18px;margin-top:24px}
+.rec-controls button {display:grid;place-items:center;width:46px;height:46px;border:1px solid #c8cfe5;border-radius:50%;color:var(--blue)}
+.rec-controls button:hover,.rec-controls button:focus-visible {color:white;background:var(--blue);border-color:var(--blue)}
+#quote-number {color:var(--body);font:500 13px var(--mono);white-space:nowrap}
+#quotes {display:grid;gap:32px;min-width:0;touch-action:pan-y pinch-zoom;overflow:hidden}
+#quotes figure {min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+#quotes[data-ready] figure {grid-area:1/1}
+#quotes [aria-hidden=true] {visibility:hidden}
+#about #quotes blockquote {margin:0;line-height:1.42;letter-spacing:-.02em}
+#quotes figcaption {display:flex;align-items:center;gap:14px}
+#quotes img {object-fit:cover;border-radius:50%;flex:none}
+#quotes strong {font-size:17px;letter-spacing:-.02em}
+#quotes figcaption span {display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--body)}
+@media(max-width:880px){
+  #about .recommendations {margin-top:0;gap:24px}
+  .rec-heading {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  .rec-controls:not([hidden]) {margin-top:0;gap:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #quotes[data-direction="next"] [aria-hidden="false"] {animation:quote-enter .35s cubic-bezier(.2,.7,.3,1)}
+  #quotes[data-direction="prev"] [aria-hidden="false"] {animation:quote-enter .35s cubic-bezier(.2,.7,.3,1);--from:-100%}
+  @keyframes quote-enter {from {transform:translateX(var(--from,100%));opacity:.4} to {transform:translateX(0);opacity:1}}
+}
