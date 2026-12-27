@@ -100,3 +100,17 @@
   get('recover').addEventListener('click', () => render('ready'));
   render('ready');
 })();
+
+(() => {
+  const filters = document.querySelector('#projects .filters');
+  const controls = filters.querySelectorAll('[data-topic]');
+  const entries = document.querySelectorAll('#catalog [data-area]');
+  for (const control of controls) {
+    control.addEventListener('click', () => {
+      const topic = control.dataset.topic;
+      for (const button of controls) button.setAttribute('aria-pressed', String(button === control));
+      for (const entry of entries) entry.hidden = topic !== 'all' && entry.dataset.area !== topic;
+    });
+  }
+  filters.hidden = false;
+})();

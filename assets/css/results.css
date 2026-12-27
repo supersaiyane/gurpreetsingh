@@ -86,3 +86,61 @@ select {font-weight:500;line-height:1.5;font-family:inherit;font-size:15px;color
   .sources .plain {font-size:13px;gap:5px}
   #rank-chart strong,#rank-chart>div {font-size:13px}
 }
+
+/* Career and selected public work */
+.hero h1 {font-size:clamp(44px,5.6vw,84px)}
+.hero .byline {flex-wrap:wrap;row-gap:6px}
+.career-intro>p:not(.label),.writing-intro,.lab-intro {margin-top:24px;max-width:44ch}
+.career-intro>p+p:not(.label) {margin-top:14px}
+.career-intro .plain {margin-top:28px;color:var(--blue)}
+.career-intro .plain:hover,.lab-intro a:hover {text-decoration:underline;text-underline-offset:4px}
+.journey {list-style:none;padding:0;margin:0 0 0 8px}
+.journey li {padding:0 0 32px clamp(20px,2.5vw,40px);position:relative;border-left:1px solid #bac4ea}
+.journey li:last-child {padding-bottom:0;border-color:transparent}
+.journey li:before {content:"";width:10px;height:10px;background:var(--tint,#f5f6fa);border:2px solid var(--blue);border-radius:50%;position:absolute;left:-7.5px;top:2px}
+.journey li:first-child:before {background:var(--blue);box-shadow:0 0 0 5px #dfe5ff}
+.journey small,#catalog small {display:block;color:var(--blue);font:600 12px/1.55 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.journey h3,#catalog h3 {margin-top:7px}
+.journey strong {display:block;margin-top:6px;font-size:16px;line-height:1.45;letter-spacing:-.025em}
+.journey p,#catalog p {margin-top:8px;font-size:16px;line-height:1.55}
+.portfolio-title,.filters:not([hidden]) {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.portfolio-title {justify-content:space-between}
+.filters:not([hidden]) {gap:8px 22px;margin-top:30px}
+.filters button {padding:10px 0 8px;border-bottom:2px solid transparent;color:var(--body);font-weight:500;font-size:15px}
+.filters button[aria-pressed=true] {color:var(--blue);border-color:currentColor}
+.filters button:hover,#catalog a:hover h3 {color:var(--blue)}
+#catalog {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7%;margin-top:24px}
+#catalog a {padding:26px 0 30px;border-top:1px solid var(--line)}
+#catalog h3 {line-height:1.12}
+#catalog .icon {transition:transform .18s}
+#catalog a:hover .icon {transform:translate(2px,-2px)}
+#projects .sources {margin-top:10px}
+#writing {border-top:1px solid var(--line)}
+#writing h3 {line-height:1.16}
+.results .lab-intro {max-width:75ch}
+#about blockquote {font-size:clamp(21px,1.7vw,27px)}
+@media(min-width:881px){
+  .career-intro {position:sticky;top:110px}
+}
+@media(max-width:880px){
+  .hero h1 {font-size:5.7vw}
+  .career-intro>p:not(.label),.writing-intro {max-width:65ch}
+  #catalog {column-gap:5%}
+  .hero .byline {font-size:12px;gap:6px}
+  .hero .byline:before {width:16px}
+}
+@media(max-width:740px){
+  .hero h1 {font-size:clamp(36px,10.6vw,65px)}
+  #catalog {grid-template-columns:1fr}
+  .filters:not([hidden]) {gap:4px 16px;margin-top:20px}
+  .filters button {font-size:14px}
+  #catalog a {padding:23px 0}
+  .journey li {padding-bottom:27px}
+  .career-intro>p:not(.label),.writing-intro {margin-top:18px}
+  #projects .sources {gap:16px}
+  #projects .btn {font-size:14px;padding-inline:14px}
+}
+@media(max-width:380px){
+  .hero .byline {font-size:11px;gap:4px}
+  .hero .byline:before {display:none}
+}
