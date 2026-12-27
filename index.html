@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Gurpreet Singh - Cloud Architect, System Designer, Coder &amp; SRE</title>
+  <title>Gurpreet Singh - Cloud Architect, Engineering Leader, Coder &amp; SRE</title>
   <meta name="description" content="Explore Gurpreet Singh’s 14+ years in engineering, from building travel infrastructure and leading cloud migrations to banking reliability, FinOps and AI tools.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232345ee'/%3E%3Ctext x='4' y='27' font-family='Arial' font-size='21' font-weight='bold' fill='white'%3EGS%3C/text%3E%3C/svg%3E">
@@ -25,6 +25,14 @@
 }</script>
   <link rel="stylesheet" href="assets/css/duo.css">
   <link rel="stylesheet" href="assets/css/results.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <meta property="og:title" content="Gurpreet Singh | Senior Staff SRE and Cloud Architect">
+  <meta property="og:description" content="How I lead cloud migrations, design release workflows and test recovery in Kubernetes.">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://raw.githubusercontent.com/supersaiyane/gurpreetsingh/design/portfolio-v3/assets/img/human-agent.webp">
+  <meta property="og:image:alt" content="Gurpreet Singh with his illustrated AI agent">
+  <meta name="twitter:card" content="summary">
+  <script defer src="assets/js/portfolio.js"></script>
   <script defer src="assets/js/duo.js"></script>
   <script defer src="assets/js/results.js"></script>
 </head>
@@ -43,7 +51,8 @@
         <span>Gurpreet Singh</span>
       </a>
       <nav aria-label="Main" id="navigation">
-        <a href="#experience">Career</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#results">Results</a><a href="#about">About</a>
+        <a href="#experience">Career</a><a href="#systems">Architecture</a><a href="#projects">Projects</a><a href="#results">Results</a><a href="#writing">Writing</a><a href="#about">About</a>
+        <a class="mobile" href="#leadership">Leadership</a><a class="mobile" href="#contact">Contact</a>
       </nav>
       <div class="actions">
         <button id="ask" aria-label="Ask AI about me" class="btn outline" aria-haspopup="dialog"><svg class="icon"><use href="#stars"/></svg>Ask AI<span> about me</span></button>
@@ -55,13 +64,13 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
-        <p class="byline">Cloud Architect <span aria-hidden="true">/</span> System Designer <span aria-hidden="true">/</span> Coder &amp; SRE</p>
+        <p class="byline">Cloud Architect <span>/</span> Engineering Leader <span>/</span> Coder &amp; SRE</p>
         <h1 id="headline">I build platforms<br>teams can <em>trust.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17Q114 -6 296 13Q144 6 3 20Z" fill="currentColor"/></svg></em></h1>
-        <p class="lead">I’m Gurpreet Singh, Senior Staff SRE at <strong>NatWest Group</strong>. In 14+ years of engineering, I’ve led cloud migrations, designed systems for peak travel demand and built tools that help teams ship and recover safely.</p>
+        <p class="lead">I’m Gurpreet Singh, Senior Staff SRE at <strong>NatWest Group</strong>. In 14+ years of engineering, I’ve designed systems for peak travel demand, led cloud migrations and helped banking teams measure reliability through their customers’ experience.</p>
         <div class="links">
-          <a class="btn blue" href="#projects">Explore my work <svg class="icon"><use href="#down"/></svg></a>
-          <a class="plain" href="#experience">My career</a>
-          <a class="plain" href="https://github.com/supersaiyane"><svg class="icon"><use href="#git"/></svg> GitHub <svg class="icon small"><use href="#arrow"/></svg></a>
+          <a class="btn blue" href="#experience">Explore my work <svg class="icon"><use href="#down"/></svg></a>
+          <a class="plain" href="Gurpreet-Singh-Resume.pdf" download>Download resume <svg class="icon small"><use href="#down"/></svg></a>
+          <a class="plain" href="https://github.com/supersaiyane" aria-label="GitHub profile"><svg class="icon"><use href="#git"/></svg> GitHub</a>
         </div>
       </div>
       <figure class="duo" aria-label="Meet the pair">
@@ -73,78 +82,148 @@
       </figure>
     </section>
 
+    <section class="glance" aria-label="At a glance">
+      <div class="wrap">
+        <a href="#experience"><strong>14+</strong>Years in engineering</a>
+        <a href="#projects"><strong>09</strong>Selected projects</a>
+        <a href="#writing"><strong>30</strong>Chapters in my book</a>
+        <a href="#results" data-show="auto"><strong>03</strong>Kubernetes lab runs</a>
+      </div>
+    </section>
+
     <section class="tint" id="experience" aria-labelledby="career-title">
       <div class="wrap split block">
         <div class="career-intro">
-          <p class="label">01 &nbsp; / &nbsp; Career &amp; leadership</p>
-          <h2 id="career-title">14+ years in<br>engineering<span>.</span></h2>
-          <p>I started by automating tasks for individual colleagues. As a cloud architect, I had to think about how a decision would play out across several teams.</p>
-          <p>One example is release automation. Teams need a consistent way to deploy, but the people who own a service also need to understand what changed and how to roll it back.</p>
-          <a class="plain" href="#writing">Read my field notes <svg class="icon small"><use href="#down"/></svg></a>
+          <p class="label">01 &nbsp; / &nbsp; Career</p>
+          <h2 id="career-title">From scripts to<br>cloud platforms<span>.</span></h2>
+          <p>I started by helping individual colleagues automate routine work. Now I lead teams that design how services get built, released and supported.</p>
+          <a class="plain" href="#leadership">How I lead delivery <svg class="icon small"><use href="#down"/></svg></a>
         </div>
         <ol class="journey">
-          <li><small>2025 - Present</small><h3>NatWest Group</h3>
-            <strong>Senior Staff SRE</strong>
-            <p>I work with banking teams to define service objectives, track error budgets and respond to incidents. The question behind a dashboard is whether customers can complete what they came to do.</p>
+          <li><small>2025 - Present</small><h3>NatWest Group</h3><strong>Senior Staff SRE</strong>
+            <p>I lead distributed reliability work in banking. I help service owners agree on what customers need to be able to do and when a release puts that at risk.</p>
+            <details><summary>Reliability and operations</summary><p>I established service objectives and error budget practices, worked on the move to Mimir and automated incident workflows with ServiceNow. I also brief senior leaders on reliability risks and where AI-assisted operations need human oversight.</p></details>
           </li>
-          <li><small>2018 - 2025</small><h3>Vertisystem</h3>
-            <strong>Technical Project Lead to Principal Cloud Architect</strong>
-            <p>I led cloud migrations and built Kubernetes platforms. I helped teams use Terraform, Argo CD and Helm to make infrastructure and release changes easier to review and repeat.</p>
+          <li><small>2018 - 2025</small><h3>Vertisystem</h3><strong>Technical Project Lead to Principal Cloud Architect</strong>
+            <p>I led cloud migrations and built Kubernetes platforms on AWS and Azure. Teams could start from reusable infrastructure modules and review changes in Git.</p>
+            <details><summary>Platform adoption and mentoring</summary><p>I built self-service workflows with Backstage, standardized delivery with Argo CD and mentored engineers in GitOps and cloud cost management. During design reviews, we considered who would operate each service and how the team would recover it.</p></details>
           </li>
-          <li><small>2016 - 2018</small><h3>MakeMyTrip</h3>
-            <strong>Senior Software Engineer</strong>
-            <p>I helped move high-traffic travel services to containers on AWS and designed infrastructure for peak booking periods.</p>
+          <li><small>2016 - 2018</small><h3>MakeMyTrip</h3><strong>Software engineering and cloud infrastructure</strong>
+            <p>I helped move travel services to containers on AWS and designed infrastructure for peak booking periods.</p>
+            <details><summary>Preparing teams for traffic spikes</summary><p>I trained engineers on deployment and operations. A team taking over a service needed to know how to trace a failed booking as well as how to deploy a fix.</p></details>
           </li>
-          <li><small>2011 - 2016</small><h3>Early roles</h3>
-            <strong>IBM, TCS, Qspear and Speridian / Myntra</strong>
-            <p>I wrote automation scripts and connected customer service platforms, telephony and backend services.</p>
+          <li><small>2011 - 2016</small><h3>Early roles</h3><strong>IBM, TCS, Qspear and Speridian / Myntra</strong>
+            <p>I automated support tasks and integrated customer service platforms with telephony and backend services.</p>
+            <details><summary>Working with customer support</summary><p>Building Oracle Service Cloud integrations taught me to follow a problem across systems. A successful API call means little if the person on the phone still can’t resolve a customer’s issue.</p></details>
           </li>
         </ol>
       </div>
     </section>
+
+    <section id="leadership" class="wrap split block" aria-labelledby="lead-title">
+      <div><p class="label">02 &nbsp; / &nbsp; Leadership &amp; delivery</p>
+        <h2 id="lead-title">How I lead<br>delivery<span>.</span></h2>
+        <p class="writing-intro">My first question in a release review is simple. If this change goes wrong tonight, who will notice, and what can they do?</p>
+      </div>
+      <div class="rows notes">
+        <details open><summary>Agree on the release decision</summary>
+          <p>Before a migration I ask the application and platform leads to agree on the customer journey we’ll watch, who can stop the rollout and the point at which we’ll roll back. That makes it easier to act when the signals disagree.</p>
+        </details>
+        <details><summary>Make tradeoffs visible</summary>
+          <p>When delivery dates and reliability goals compete, I bring the service owner and product lead together. We look at the remaining error budget and decide whether to reduce scope, stage the release or move the date. I want a named owner for any risk we accept.</p>
+        </details>
+        <details><summary>Give engineers ownership</summary>
+          <p>I’ve mentored engineers in platform engineering, GitOps and FinOps. In a design review, I ask the engineer closest to the service to explain a failure mode, compare options and make a recommendation. My job is to challenge the assumptions and help remove obstacles.</p>
+          <a href="#recommendation-title">Read what colleagues say ↓</a>
+        </details>
+      </div>
+    </section>
+    <section id="systems" class="tint" aria-labelledby="system-title">
+      <div class="wrap block">
+        <p class="label">03 &nbsp; / &nbsp; System design</p>
+        <h2 id="system-title">Architecture decisions<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Choose a reference architecture" hidden>
+          <button data-map="delivery" aria-pressed="true" aria-controls="delivery">Cloud delivery</button>
+          <button data-map="cost" aria-pressed="false" aria-controls="cost">Cloud costs</button>
+          <button data-map="repair" aria-pressed="false" aria-controls="repair">Automated repair</button>
+        </div>
+        <article class="blueprint" id="delivery">
+          <div class="diagram"><p>Reference design / gitops_aws</p>
+            <ol aria-label="Workflow"><li><span>01</span>Code change</li><li><span>02</span>Build image</li><li><span>03</span>Review in Git</li><li><span>04</span>Argo CD</li><li><span>05</span>EKS service</li></ol>
+            <p>If readiness fails, revert the revision in Git and verify the service after reconciliation.</p>
+          </div>
+          <div><h3>Who owns a release?</h3><p>A build can succeed while a service fails to start. I keep the approved revision in Git so the team can compare what it intended with what the cluster actually runs.</p><p><strong>Tradeoff.</strong> Reconciliation adds a step after the build. In exchange, the team can review a rollback in the same place it reviews a release.</p>
+            <a class="plain" href="https://github.com/supersaiyane/gitops_aws">Explore the repository ↗</a>
+          </div>
+        </article>
+        <article class="blueprint" id="cost">
+          <div class="diagram"><p>Reference design / FinOps</p>
+            <ol aria-label="Workflow"><li><span>01</span>AWS account</li><li><span>02</span>Scoped role</li><li><span>03</span>Usage data</li><li><span>04</span>Cost analysis</li><li><span>05</span>Owner review</li></ol>
+            <p>Keep each tenant’s data separate. Stop at a recommendation until the owner reviews the risk.</p>
+          </div>
+          <div><h3>Which costs can we safely cut?</h3><p>A quiet server might be spare failover capacity. I pair billing data with usage and ask the service owner to check the workload’s recovery requirements before resizing it.</p><p><strong>Tradeoff.</strong> A read-only review takes longer than automatic downsizing. It gives the owner time to identify standby resources and seasonal demand.</p>
+            <a class="plain" href="https://github.com/supersaiyane/FinOps">Explore the repository ↗</a>
+          </div>
+        </article>
+        <article class="blueprint" id="repair">
+          <div class="diagram"><p>Reference design / auto-agent-k8s</p>
+            <ol aria-label="Workflow"><li><span>01</span>Fault signal</li><li><span>02</span>Collect facts</li><li><span>03</span>Policy check</li><li><span>04</span>Approval</li><li><span>05</span>Recheck target</li></ol>
+            <p>If the target has changed, stop and collect fresh evidence before applying a repair.</p>
+          </div>
+          <div><h3>Who can authorize a repair?</h3><p>The model can suggest a diagnosis. Policy determines whether the controller can act. For a sensitive change, a person reviews the proposed repair before the controller checks its target again.</p><p><strong>Tradeoff.</strong> Approval adds delay. It also gives the operator a chance to catch a stale diagnosis or an action aimed at the wrong workload.</p>
+            <a class="plain" href="https://github.com/supersaiyane/auto-agent-k8s">Explore the repository ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
     <section class="wrap block" id="projects" aria-labelledby="project-title">
-      <p class="label">02 &nbsp; / &nbsp; Open source</p>
+      <p class="label">04 &nbsp; / &nbsp; Open source</p>
       <div class="portfolio-title">
         <h2 id="project-title">Selected work<span>.</span></h2>
         <a class="plain" href="https://github.com/supersaiyane?tab=repositories">All public repositories <svg class="icon small"><use href="#arrow"/></svg></a>
       </div>
       <div class="filters" role="group" aria-label="Filter projects by area" hidden>
-        <button data-topic="all" aria-pressed="true" aria-controls="catalog">All projects (8)</button>
+        <button data-topic="featured" aria-pressed="true" aria-controls="catalog">Featured</button>
+        <button data-topic="all" aria-pressed="false" aria-controls="catalog">All projects (9)</button>
         <button data-topic="cloud" aria-pressed="false" aria-controls="catalog">Cloud &amp; delivery</button>
         <button data-topic="operations" aria-pressed="false" aria-controls="catalog">Reliability &amp; cost</button>
         <button data-topic="ml" aria-pressed="false" aria-controls="catalog">AI &amp; ML</button>
         <button data-topic="tools" aria-pressed="false" aria-controls="catalog">Developer tools</button>
       </div>
       <div id="catalog">
-        <a data-area="cloud" href="https://github.com/supersaiyane/gitops_aws">
+        <a data-featured data-area="cloud" href="https://github.com/supersaiyane/gitops_aws">
           <small>Terraform · EKS · Argo CD</small>
           <h3>GitOps on AWS <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
           <p>Follow a code change from a container build to an updated Kubernetes deployment. Git keeps the history of what the cluster should run.</p>
+          <span class="kind">Cloud delivery / Implementation</span>
+        </a>
+        <a data-featured data-area="operations" href="https://github.com/supersaiyane/FinOps">
+          <small>FinOps · AWS</small>
+          <h3>Samaira Cloud Intelligence <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p>Compare spend with actual resource use across AWS accounts. The design uses cross-account roles and keeps each tenant’s data separate as teams investigate potential savings.</p>
+          <span class="kind">FinOps / Architecture</span>
+        </a>
+        <a data-featured data-area="operations" href="https://github.com/supersaiyane/auto-agent-k8s">
+          <small>Kubernetes · SRE</small>
+          <h3>Auto-Agent <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p>A stalled rollout needs a decision. The agent gathers evidence, previews a repair and checks whether it can act or needs approval.</p>
+          <span class="kind">Kubernetes / Local tests</span>
+        </a>
+        <a data-featured data-area="ml" href="https://github.com/supersaiyane/smart_llm_gateway">
+          <small>Ollama · Inference routing</small>
+          <h3>Smart LLM Gateway <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p>Choose a model server using latency, load and recent failures. If all replicas fail, a configured fallback model can take over.</p>
+          <span class="kind">AI infrastructure / Component test</span>
         </a>
         <a data-area="cloud" href="https://github.com/supersaiyane/IDP_Backstage">
           <small>Backstage · Policy as code</small>
           <h3>Developer portal <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
           <p>How much infrastructure can a team provision on its own? Backstage templates combine cost estimates with security checks, such as blocking public S3 buckets before deployment.</p>
         </a>
-        <a data-area="operations" href="https://github.com/supersaiyane/FinOps">
-          <small>FinOps · AWS</small>
-          <h3>Samaira Cloud Intelligence <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-          <p>Compare spend with actual resource use across AWS accounts. The design uses cross-account roles and keeps each tenant’s data separate as teams investigate potential savings.</p>
-        </a>
-        <a data-area="operations" href="https://github.com/supersaiyane/auto-agent-k8s">
-          <small>Kubernetes · SRE</small>
-          <h3>Auto-Agent <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-          <p>A stalled rollout needs a decision. The agent gathers evidence, previews a repair and checks whether it can act or needs approval.</p>
-        </a>
         <a data-area="ml" href="https://github.com/supersaiyane/fraud-detection-mlops">
           <small>SageMaker · MLOps</small>
           <h3>Fraud detection on AWS <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
           <p>A model update can change which transactions get flagged. This project explores sending a small share of traffic to a new version, monitoring drift and rolling back.</p>
-        </a>
-        <a data-area="ml" href="https://github.com/supersaiyane/smart_llm_gateway">
-          <small>Ollama · Inference routing</small>
-          <h3>Smart LLM Gateway <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
-          <p>Choose a model server using latency, load and recent failures. If all replicas fail, a configured fallback model can take over.</p>
         </a>
         <a data-area="tools" href="https://github.com/supersaiyane/Saints-desk">
           <small>Local files · AI collaboration</small>
@@ -156,40 +235,20 @@
           <h3>AmplifyrMCP <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
           <p>Connect Claude Desktop to LinkedIn, Medium and Telegram so a writer can plan and publish across channels from one conversation.</p>
         </a>
+        <a data-area="tools" href="https://github.com/supersaiyane/loopEngineering">
+          <small>Kiro · AI orchestration</small>
+          <h3>Loop Engineering <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p>Organize AI-assisted development around distinct engineering roles, review checkpoints and a record of decisions that carries across sessions.</p>
+        </a>
       </div>
       <div class="sources">
         <a class="blue btn" href="#results">View test results <svg class="icon small"><use href="#down"/></svg></a>
         <a class="plain" href="#work">Try a simulation <svg class="icon small"><use href="#down"/></svg></a>
       </div>
     </section>
-    <section id="writing" aria-labelledby="writing-title">
-      <div class="wrap block split">
-        <div>
-          <p class="label">03 &nbsp; / &nbsp; Writing &amp; teaching</p>
-          <h2 id="writing-title">Field notes<span>.</span></h2>
-          <p class="writing-intro">I write for engineers choosing a career path, designing a platform or trying to understand why a service looks healthy while customers are struggling.</p>
-        </div>
-        <div class="rows">
-          <a href="https://medium.com/@gurpreet.singh_89/your-roadmap-to-becoming-a-devops-sre-or-platform-engineer-cd5c0b4c5ed3">
-            <h3>Choosing an engineering path <svg class="icon"><use href="#arrow"/></svg></h3>
-            <p>How DevOps, site reliability and platform engineering differ in day-to-day work, and where to start learning.</p>
-          </a>
-          <a href="https://medium.com/@gurpreet.singh_89/why-your-observability-platform-is-lying-to-you-and-what-to-do-about-it-f090352d4a10">
-            <h3>When dashboards miss an outage <svg class="icon"><use href="#arrow"/></svg></h3>
-            <p>Why green charts can hide a broken customer journey, and how to connect telemetry to what users experience.</p>
-          </a>
-          <a href="https://supersaiyane.github.io/EngineeringBlueprints/">
-            <h3>Engineering Blueprints <svg class="icon"><use href="#arrow"/></svg></h3>
-            <p>My guide to cloud architecture, design decisions and the tradeoffs behind reliable services.</p>
-          </a>
-          <a class="plain" href="https://medium.com/@gurpreet.singh_89">More on Medium <svg class="icon small"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
     <section class="results" id="results" aria-labelledby="result-title">
       <div class="wrap">
-        <p class="label">04 &nbsp; / &nbsp; Reliability lab</p>
+        <p class="label">05 &nbsp; / &nbsp; Engineering evidence</p>
         <div class="result-head">
           <h2 id="result-title">Test results<span>.</span></h2>
           <div class="switch" role="group" aria-label="Choose a project">
@@ -197,7 +256,7 @@
             <button data-project="gateway" aria-pressed="false" aria-controls="gateway-report">Smart LLM Gateway</button>
           </div>
         </div>
-        <p class="lab-intro">Two projects let me test how systems respond to failure. Explore the recorded runs here or try the <a href="#work">Kubernetes</a> and <a href="#gateway">AI routing</a> simulations below.</p>
+        <p class="lab-intro">These runs measure local Kubernetes behavior and routing decisions with mocked state. Production availability remains unmeasured here. Try the <a href="#work">Kubernetes</a> and <a href="#gateway">AI routing</a> simulations below.</p>
         <noscript><a href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md">Read the Auto-Agent report</a> · <a href="evidence/gateway.json">Read the Gateway output</a></noscript>
         <div id="auto-report">
           <div class="run-head">
@@ -238,7 +297,7 @@
     <section class="feature" id="work" aria-labelledby="lab-title">
       <div class="wrap split">
         <div>
-          <p class="label">05 &nbsp; / &nbsp; Kubernetes</p>
+          <p class="label">06 &nbsp; / &nbsp; Kubernetes</p>
           <h2 id="lab-title">Auto-Agent<span>.</span></h2>
           <p>When a Kubernetes rollout goes wrong, what should a machine be allowed to fix? I built Auto-Agent to separate detection from action, with dry runs, scoped permissions and approval gates.</p>
           <p class="hint">Try a simulated incident. Pick a failure, read the evidence and decide whether to approve the fix.</p>
@@ -266,6 +325,7 @@
             </svg>
             <p id="evidence">All three replicas are ready. Select a failure above to see the impact on request latency.</p>
             <p id="proposal" hidden></p>
+            <p id="reason" hidden></p>
           </div>
           <button class="btn" id="approve" disabled>Approve recovery</button>
           <small>Illustrative data only. No live systems connected.</small>
@@ -276,7 +336,7 @@
     <section class="feature gateway" id="gateway" aria-labelledby="gateway-title">
       <div class="wrap split">
         <div>
-          <p class="label">06 &nbsp; / &nbsp; AI infrastructure</p>
+          <p class="label">07 &nbsp; / &nbsp; AI infrastructure</p>
           <h2 id="gateway-title">Smart LLM<br>Gateway<span>.</span></h2>
           <p>When a model server slows down, where should the next request go? I built a gateway that weighs latency, active requests and recent failures across Ollama nodes.</p>
           <details class="architecture">
@@ -307,9 +367,27 @@
     </section>
 
     <section class="wrap split block" id="studies">
-      <div><p class="label">07 &nbsp; / &nbsp; Case studies</p><h2>Failure notes<span>.</span></h2></div>
+      <div><p class="label">08 &nbsp; / &nbsp; Case studies</p><h2>Decisions under<br>pressure<span>.</span></h2>
+        <p class="writing-intro">The first three stories come from my work in industry. The last three follow specific tests in my open-source projects.</p></div>
       <div class="rows notes">
-        <details open><summary>Can an approval run twice?</summary>
+        <details open><summary>Making releases repeatable</summary>
+          <p><strong>Vertisystem / Cloud migration</strong></p>
+          <p>Moving an application to Kubernetes left a second problem. Every service team needed a reliable way to make the next change. I built reusable Terraform modules, Backstage workflows and a GitOps release process with Argo CD.</p>
+          <p>Teams could provision infrastructure from a shared starting point and review a change in Git before it reached the cluster. Keeping that history also gave the on-call engineer a place to start when a release went wrong.</p>
+          <a href="#systems" data-jump="delivery">Explore a related reference design ↑</a>
+        </details>
+        <details><summary>Preparing for a booking surge</summary>
+          <p><strong>MakeMyTrip / Travel infrastructure</strong></p>
+          <p>A surge in bookings can expose problems that stay hidden during normal traffic. As we moved services into containers on AWS, I worked on the infrastructure and built centralized monitoring with CloudWatch and ELK.</p>
+          <p>Engineers could investigate a service using its logs alongside infrastructure metrics. I also trained teams to operate the services after the migration.</p>
+        </details>
+        <details><summary>When a dashboard looks healthy</summary>
+          <p><strong>Banking / Reliability practice</strong></p>
+          <p>A healthy server can still leave a customer unable to complete a transaction. I worked with teams to define service objectives and used alerts that measure how quickly a service consumes its error budget over different time windows.</p>
+          <p>That gave service owners a shared way to discuss both sudden failures and a slow decline in reliability when planning a release.</p>
+          <a href="https://medium.com/@gurpreet.singh_89/why-your-observability-platform-is-lying-to-you-and-what-to-do-about-it-f090352d4a10">Read my observability article ↗</a>
+        </details>
+        <details><summary>Can an approval run twice?</summary>
           <p>A controller lost leadership while a Job request was pending. The next controller read the stored claim and refused to repeat it. The test ended with one suspended Job, one reservation and one success record.</p>
           <a href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md#L37">Read the failover test ↗</a>
         </details>
@@ -323,9 +401,47 @@
         </details>
       </div>
     </section>
+    <section id="writing" aria-labelledby="writing-title">
+      <div class="wrap block split">
+        <div>
+          <p class="label">09 &nbsp; / &nbsp; Writing &amp; teaching</p>
+          <h2 id="writing-title">Field notes<span>.</span></h2>
+          <p class="writing-intro">I write for engineers choosing a career path, designing a platform or trying to understand why a service looks healthy while customers are struggling.</p>
+        </div>
+        <div class="rows">
+          <div class="book">
+            <a class="cover" href="https://supersaiyane.github.io/EngineeringBlueprints/" aria-label="Read Engineering Mastery">
+              <small>Gurpreet Singh</small><b>Engineering<br>Mastery</b>
+              <svg viewBox="0 0 160 90" aria-hidden="true">
+                <g stroke="currentColor" fill="none" stroke-width="1.3">
+                  <path id="plate" d="M5 26 80 2l75 24-75 24Z M5 26v6l75 24 75-24v-6 M80 50v6"/>
+                  <use href="#plate" y="15"/><use href="#plate" y="30"/>
+                </g>
+              </svg>
+              <small>The Blueprint</small>
+            </a>
+            <div><p class="label">Book / 30 chapters</p>
+              <h3>Engineering Mastery</h3>
+              <p>From junior engineer to architect. Ten parts covering system design, cloud infrastructure, quality, security and team leadership.</p>
+              <a class="plain" href="https://supersaiyane.github.io/EngineeringBlueprints/">Browse chapters ↗</a>
+              <a class="plain" href="https://supersaiyane.github.io/EngineeringBlueprints/#/chapter/chapter-00-part-1">Read chapter one ↗</a>
+            </div>
+          </div>
+          <a href="https://medium.com/@gurpreet.singh_89/your-roadmap-to-becoming-a-devops-sre-or-platform-engineer-cd5c0b4c5ed3">
+            <h3>Choosing an engineering path <svg class="icon"><use href="#arrow"/></svg></h3>
+            <p>How DevOps, site reliability and platform engineering differ in day-to-day work, and where to start learning.</p>
+          </a>
+          <a href="https://medium.com/@gurpreet.singh_89/why-your-observability-platform-is-lying-to-you-and-what-to-do-about-it-f090352d4a10">
+            <h3>When dashboards miss an outage <svg class="icon"><use href="#arrow"/></svg></h3>
+            <p>Why green charts can hide a broken customer journey, and how to connect telemetry to what users experience.</p>
+          </a>
+          <a class="plain" href="https://medium.com/@gurpreet.singh_89">More on Medium <svg class="icon small"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
     <section id="about" class="wrap split block" aria-labelledby="about-title">
       <div>
-        <p class="label">08 &nbsp; / &nbsp; About</p>
+        <p class="label">10 &nbsp; / &nbsp; About</p>
         <h2 id="about-title">The human<span>.</span></h2>
         <p class="about-line">I still write code because it keeps my architecture honest.</p>
       </div>
@@ -334,6 +450,12 @@
         <p>Leading cloud migrations at Vertisystem changed how I think about delivery. Before a release, I want everyone on the team to know <strong>how we’ll spot trouble and how we’ll roll back.</strong> That’s as much a part of the design as the infrastructure itself.</p>
         <p>Today I work on reliability in banking. Outside work, I build open-source tools and write about the decisions behind them. One question I’m exploring in <a href="#work">Auto-Agent</a> is where to draw the line between a repair a machine can make safely and one a human should approve.</p>
       </div>
+      <section class="credentials" aria-label="Recognition and credentials">
+        <h3>Recognition &amp; credentials</h3>
+        <div><p><strong>AWS Certified Solutions Architect - Professional</strong></p>
+        <p>GoTripper of the Month at MakeMyTrip. STAR and Spotlight recognition at Vertisystem.</p>
+        <a class="plain" href="https://supersaiyane.github.io/EngineeringBlueprints/#/chapter/about-author">My author bio ↗</a></div>
+      </section>
       <section class="recommendations split" aria-labelledby="recommendation-title" aria-roledescription="carousel">
         <div class="rec-heading">
           <h3 id="recommendation-title">Recommendations</h3>
@@ -351,17 +473,25 @@
         <div id="quotes" aria-live="polite" aria-atomic="true">
           <figure role="group" aria-roledescription="slide" aria-label="1 of 16">
             <div>
-              <p class="label">Delivering on commitments</p>
-              <blockquote cite="https://www.linkedin.com/in/gurpreettsengh/details/recommendations/?detailScreenTabIndex=0">“Working with Gurpreet was never disappointing! A committed person, he was always able to deliver. He would always allow to discuss all options before taking a decision. His programming skills reflected his open mind an creative skills.
-
-you will find him very easy and understanding person to work with. :-)”</blockquote>
+              <p class="label">Building and retaining teams</p>
+              <blockquote cite="https://www.linkedin.com/in/gurpreettsengh/details/recommendations/?detailScreenTabIndex=0">“Gurpreet's creativity, attention to detail, focus on delivery is wonderful. He is also a good leader with the ability to put together high performing teams and retain the talent. It was a pleasure to work with Gurpreet. Gurpreet is a resourceful, creative, and solution-oriented person who was frequently able to come up with new and innovative approaches to his assigned projects. He functioned well as a team leader, and also worked effectively in cross team projects and has been instrumental.”</blockquote>
             </div>
             <figcaption>
-              <img src="assets/img/testimonials/Rahul.jfif" alt="" width="52" height="52" loading="lazy">
-              <div><strong>Rahul Sharma</strong><time datetime="2017-02-10">10 Feb 2017</time><span>Founder · Graintastic</span></div>
+              <img src="assets/img/testimonials/dheerja.jfif" alt="" width="52" height="52" loading="lazy">
+              <div><strong>Dheerja Sharma</strong><time datetime="2019-03-15">15 Mar 2019</time><span>Director · Salesforce</span></div>
             </figcaption>
           </figure>
           <figure role="group" aria-roledescription="slide" aria-label="2 of 16">
+            <div>
+              <p class="label">Working under pressure</p>
+              <blockquote cite="https://www.linkedin.com/in/gurpreettsengh/details/recommendations/?detailScreenTabIndex=0">“Gurpreet: highly diligent software architect and developer, superhuman being. Gurpreet is absorbed by technology, yet is warm and welcoming, a truly rare quality for someone so focused. Gurpreet is approachable, a true joy to work with, even when under the extreme pressure of a tough deadline. Gurpreet will also surprise you by keeping an eye out for emerging solutions that will meet your business needs - that thing that wasn’t viable before, it’s now possible! Gurpreet also loves to code, give him a hackathon and a big challenge and he’s off to the races. Warm, friendly, a diligent architect who’s up for a coding challenge; Gurpreet is a solid technologist and an even better human being!”</blockquote>
+            </div>
+            <figcaption>
+              <img src="assets/img/testimonials/GENEBOND.jpg" alt="" width="52" height="52" loading="lazy">
+              <div><strong>Gene Bond</strong><time datetime="2020-03-04">4 Mar 2020</time><span>Lead Product Manager · MGM Resorts</span></div>
+            </figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="slide" aria-label="3 of 16">
             <div>
               <p class="label">Explaining complex problems</p>
               <blockquote cite="https://www.linkedin.com/in/gurpreettsengh/details/recommendations/?detailScreenTabIndex=0">“A fantastic colleague and friend. Gurpreet is an exceptionally quick learner, has a growth mindset, constantly willing to find solutions to problems regardless of how trivial or complex.
@@ -375,24 +505,16 @@ Gurpreet was thoroughly liked across the organisation globally, both professiona
               <div><strong>Lage Antony</strong><time datetime="2016-08-14">14 Aug 2016</time><span>CRM Solution Architect · Enterprise Project Lead, Western Digital</span></div>
             </figcaption>
           </figure>
-          <figure role="group" aria-roledescription="slide" aria-label="3 of 16">
-            <div>
-              <p class="label">Building and retaining teams</p>
-              <blockquote cite="https://www.linkedin.com/in/gurpreettsengh/details/recommendations/?detailScreenTabIndex=0">“Gurpreet's creativity, attention to detail, focus on delivery is wonderful. He is also a good leader with the ability to put together high performing teams and retain the talent. It was a pleasure to work with Gurpreet. Gurpreet is a resourceful, creative, and solution-oriented person who was frequently able to come up with new and innovative approaches to his assigned projects. He functioned well as a team leader, and also worked effectively in cross team projects and has been instrumental.”</blockquote>
-            </div>
-            <figcaption>
-              <img src="assets/img/testimonials/dheerja.jfif" alt="" width="52" height="52" loading="lazy">
-              <div><strong>Dheerja Sharma</strong><time datetime="2019-03-15">15 Mar 2019</time><span>Director · Salesforce</span></div>
-            </figcaption>
-          </figure>
           <figure role="group" aria-roledescription="slide" aria-label="4 of 16">
             <div>
-              <p class="label">Working under pressure</p>
-              <blockquote cite="https://www.linkedin.com/in/gurpreettsengh/details/recommendations/?detailScreenTabIndex=0">“Gurpreet: highly diligent software architect and developer, superhuman being. Gurpreet is absorbed by technology, yet is warm and welcoming, a truly rare quality for someone so focused. Gurpreet is approachable, a true joy to work with, even when under the extreme pressure of a tough deadline. Gurpreet will also surprise you by keeping an eye out for emerging solutions that will meet your business needs - that thing that wasn’t viable before, it’s now possible! Gurpreet also loves to code, give him a hackathon and a big challenge and he’s off to the races. Warm, friendly, a diligent architect who’s up for a coding challenge; Gurpreet is a solid technologist and an even better human being!”</blockquote>
+              <p class="label">Delivering on commitments</p>
+              <blockquote cite="https://www.linkedin.com/in/gurpreettsengh/details/recommendations/?detailScreenTabIndex=0">“Working with Gurpreet was never disappointing! A committed person, he was always able to deliver. He would always allow to discuss all options before taking a decision. His programming skills reflected his open mind an creative skills.
+
+you will find him very easy and understanding person to work with. :-)”</blockquote>
             </div>
             <figcaption>
-              <img src="assets/img/testimonials/GENEBOND.jpg" alt="" width="52" height="52" loading="lazy">
-              <div><strong>Gene Bond</strong><time datetime="2020-03-04">4 Mar 2020</time><span>Lead Product Manager · MGM Resorts</span></div>
+              <img src="assets/img/testimonials/Rahul.jfif" alt="" width="52" height="52" loading="lazy">
+              <div><strong>Rahul Sharma</strong><time datetime="2017-02-10">10 Feb 2017</time><span>Founder · Graintastic</span></div>
             </figcaption>
           </figure>
           <figure role="group" aria-roledescription="slide" aria-label="5 of 16">
@@ -525,10 +647,17 @@ I strongly believe that his positive attitude and the zeal to deliver his best w
   </main>
   <footer id="contact">
     <div class="wrap">
-      <p class="label">09 &nbsp; / &nbsp; Contact</p>
+      <p class="label">11 &nbsp; / &nbsp; Contact</p>
       <h2>Let’s talk.</h2>
+      <p>Get in touch about engineering leadership, platform architecture, speaking or mentoring.</p>
+      <p class="zone">India · IST (UTC+05:30)</p>
       <a class="plain" href="mailto:senghgurpreett@gmail.com">senghgurpreett@gmail.com <svg class="icon"><use href="#arrow"/></svg></a>
-      <div class="foot"><span>© 2026 Gurpreet Singh</span><a href="https://www.linkedin.com/in/gurpreettsengh/">LinkedIn</a><a href="https://github.com/supersaiyane">GitHub</a><a href="https://github.com/supersaiyane/gurpreetsingh/tree/design/portfolio-v2-results">Site source</a><a href="#top">Back to top ↑</a></div>
+      <div class="contact-actions">
+        <button class="btn outline" id="copy-email" hidden>Copy email</button>
+        <a class="btn outline" href="Gurpreet-Singh-Resume.pdf" download>Download resume ↓</a>
+        <span role="status" id="copy-status"></span>
+      </div>
+      <div class="foot"><span>© 2026 Gurpreet Singh</span><a href="https://www.linkedin.com/in/gurpreettsengh/">LinkedIn</a><a href="https://github.com/supersaiyane">GitHub</a><a href="https://github.com/supersaiyane/gurpreetsingh/tree/design/portfolio-v3">Site source</a><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
   <dialog aria-labelledby="ai-title">
@@ -537,9 +666,9 @@ I strongly believe that his positive attitude and the zeal to deliver his best w
     <p>Choose an assistant to open this prompt in a new tab. You can edit it before sending.</p>
     <textarea aria-label="Question for the assistant" rows="7">Who is Gurpreet Singh as an engineer, architect and technical leader? How has his work evolved, what kinds of problems does he take on, and how does he make difficult engineering decisions?
 
-Start with his portfolio at https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v2-results/index.html. Explore his public work at https://github.com/supersaiyane, his Engineering Blueprints at https://supersaiyane.github.io/EngineeringBlueprints/ and his published writing.
+Start with his portfolio at https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v3/index.html. Explore his public work at https://github.com/supersaiyane, his Engineering Blueprints at https://supersaiyane.github.io/EngineeringBlueprints/ and his published writing.
 
-Draw on different career stages and several original projects. Look across cloud architecture, platform engineering, reliability, security, cost, automation and AI. Explain the tradeoffs he makes, how he works with teams and what he teaches others. Use concrete examples to show what connects his work and where his approach has changed.
+Draw on different career stages and several original projects. Look across cloud architecture, platform engineering, reliability, security, cost, automation and AI. Look for evidence of delivery ownership, mentoring, and cross-team influence. Explain the tradeoffs he makes, how he works with teams and what he teaches others. Use concrete examples to show what connects his work and where his approach has changed.
 
 Cite accessible sources. Credit his contributions accurately, especially in forks and team projects. Separate career claims, proposals, simulations and test results from verified production impact. Flag gaps in the evidence.</textarea>
     <div class="links"><a class="btn blue" id="chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a><a class="btn outline" id="claude" target="_blank" rel="noopener noreferrer">Claude ↗</a><button class="plain" id="copy">Copy prompt</button></div>

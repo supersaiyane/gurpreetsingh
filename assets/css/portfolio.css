@@ -1,0 +1,107 @@
+/* Navigation and career overview */
+.mobile {display:none}
+nav {gap:clamp(12px,1.65vw,28px)}
+.hero .links {gap:clamp(14px,1.65vw,26px)}
+.hero .links .btn {padding-inline:21px;gap:10px}
+.glance {border-top:1px solid var(--line);background:white}
+.glance .wrap {display:grid;grid-template-columns:repeat(4,1fr);padding-block:clamp(28px,3vw,48px)}
+.glance a {display:grid;gap:8px;padding-left:3vw;border-left:1px solid var(--line);font-size:clamp(14px,1.2vw,18px);letter-spacing:-.02em}
+.glance a:first-child {border:0;padding:0}
+.glance strong {font-size:clamp(38px,3.9vw,58px);color:var(--blue);letter-spacing:-.07em;line-height:1}
+.glance a:hover {color:var(--blue)}
+.journey details {border:0;padding:12px 0 0}
+.journey summary {justify-content:start;font-size:15px;letter-spacing:-.01em;color:var(--blue);width:fit-content}
+.journey summary:after {font:20px/1 var(--mono)}
+.notes summary {justify-content:space-between}
+.notes summary:after {font-size:1.15em}
+#recommendation-title {scroll-margin-top:24px}
+#catalog a:not([hidden]) {display:flex;flex-direction:column;align-items:flex-start}
+#catalog h3 {width:100%}
+#catalog p {margin-bottom:20px}
+.kind {font:500 12px/1.35 var(--mono);color:#454e68;margin-top:auto}
+/* Project walkthroughs */
+.blueprint:not([hidden]) {display:grid;grid-template-columns:52% 43%;justify-content:space-between;align-items:center;gap:28px 0;margin-top:30px}
+.blueprint p {font-size:17px;margin-top:14px}
+.blueprint .plain,.credentials .plain,.book .plain {color:var(--blue);margin-top:20px}
+.blueprint a:hover,.credentials a:hover,.book .plain:hover {text-decoration:underline}
+.diagram {background-color:#11182b;background-image:radial-gradient(#95b4ff30 1px,transparent 1px);background-size:17px 17px;border-radius:14px;padding:clamp(20px,2.4vw,36px);color:white}
+.diagram p:first-child {font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#a3c5ff;margin:0}
+.diagram ol {display:grid;grid-template-columns:repeat(6,1fr);gap:35px 26px;margin:30px 0;list-style:none;padding:0}
+.diagram li {position:relative;grid-column:span 2;display:grid;gap:6px;background:#192641;border:1px solid #506080;padding:13px 8px;text-align:center;align-content:center;border-radius:8px;font-size:clamp(13px,1.1vw,16px);font-weight:600}
+.diagram li span {font:12px var(--mono);color:#a3c5ff}
+.diagram li:nth-child(4) {grid-column:5/7;grid-row:2}
+.diagram li:nth-child(5) {grid-column:3/5;grid-row:2;color:#a6ffdd;border-color:#71cbaa;background:#113e3a}
+.diagram li:not(:last-child):after {position:absolute;content:'→';left:100%;width:28px;text-align:center;top:calc(50% - 10px);font:20px/1 Arial;color:#a3c5ff}
+.diagram li:nth-child(3):after {content:'↓';left:calc(50% - 14px);top:calc(100% + 7px)}
+.diagram li:nth-child(4):after {content:'←';left:auto;right:100%}
+.diagram p:last-child {font-size:15px;color:#dae5ff;line-height:1.5}
+/* Book, credentials and contact */
+.book {display:flex;align-items:center;gap:clamp(22px,2.6vw,42px);border-bottom:1px solid var(--line);padding-bottom:32px}
+.book .label {margin:0 0 12px;font-size:12px}
+.book .plain {margin-top:14px}
+.cover {display:flex;flex-direction:column;justify-content:space-between;flex:none;width:35%;max-width:186px;aspect-ratio:.72;padding:18px 10px 16px 18px;background:#2345ee;color:white;box-shadow:inset 5px 0 #132fb8,inset 7px 0 #6b7dff,0 9px 16px #121a4c20;border-radius:2px 5px 5px 2px;container-type:inline-size}
+.cover b {font-size:16cqw;letter-spacing:-.06em;line-height:1.02}
+.cover small {font:10cqw var(--mono);letter-spacing:-.05em}
+.cover svg {width:96%;color:#d5e4ff}
+.credentials {grid-column:1/-1;margin-top:56px;border-top:1px solid var(--line);padding-top:36px;display:grid;grid-template-columns:43% 49%;justify-content:space-between}
+.credentials p {font-size:17px}
+.credentials p+p {margin-top:6px}
+footer p:not(.label) {max-width:56ch;margin-top:18px;color:white}
+footer .zone {font:14px var(--mono)}
+.contact-actions {display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.contact-actions .outline {border-color:#ffffff90}
+.contact-actions .outline:hover {color:var(--blue);background:white}
+#copy-status {font-size:14px}
+@media(min-width:881px) and (max-width:1150px) {
+  nav {font-size:14px;gap:12px}
+  #ask span {display:none}
+  .hero .links a:last-child {display:none}
+  .hero .links .btn {padding-inline:15px}
+  .book {gap:18px}
+  .diagram {padding:20px}
+}
+@media(max-width:950px) {
+  nav a[href="#writing"] {display:none}
+  .hero .links a:last-child {display:none}
+}
+@media(max-width:880px) {
+  nav a.mobile,nav a[href="#writing"] {display:block}
+  nav {max-height:calc(100dvh - 72px);overflow:auto}
+  .blueprint:not([hidden]),.credentials {grid-template-columns:1fr;gap:22px}
+  .credentials {margin:0;padding-top:30px}
+  .hero .links .btn {padding-inline:12px}
+  .hero .links .plain {font-size:14px}
+}
+@media(max-width:740px) {
+  .hero .byline {font-size:clamp(12px,3.25vw,16px);gap:6px}
+  .glance .wrap {grid-template-columns:1fr 1fr;row-gap:24px}
+  .glance a {padding-left:6vw}
+  .glance a:nth-child(odd) {padding:0;border:none}
+  .book .plain {font-size:14px}
+  .book p:not(.label) {font-size:16px}
+  .diagram ol {gap:26px}
+  .diagram li {padding:12px 4px}
+  .diagram li:nth-child(3):after {top:calc(100% + 3px)}
+  .book {gap:18px}
+  .cover {padding:12px 6px 12px 12px}
+  .contact-actions .btn {font-size:14px;padding:0 14px}
+}
+@media(max-width:480px) {
+  .diagram ol {grid-template-columns:1fr;gap:22px;margin:20px 0}
+  .diagram ol li:nth-child(n) {grid-column:1;grid-row:auto;display:flex;align-items:center;text-align:left;gap:16px;padding:10px 16px;font-size:15px}
+  .diagram ol li:not(:last-child):after {content:'↓';top:calc(100% + 1px);left:calc(50% - 14px);right:auto}
+  .hero .byline:before {display:none}
+  .book {align-items:start}
+  .hero .links {gap:14px}
+  .hero .links .btn,.hero .links .plain {font-size:13px;gap:6px}
+  .glance a {font-size:13px}
+}
+@media(max-width:365px) {
+  .hero .links .btn {padding-inline:10px}
+  .hero .links .plain svg {display:none}
+  .hero .byline {font-size:11px;gap:4px}
+  .book {display:grid}
+  .cover {width:140px}
+}
+#reason {font-size:15px;border-left:2px solid var(--signal);padding-left:14px}
+[hidden] {display:none!important}

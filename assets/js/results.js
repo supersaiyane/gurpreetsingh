@@ -21,7 +21,7 @@
       get(button.getAttribute('aria-controls')).hidden = button.dataset.project !== key;
     }
     source.href = key === 'auto' ? reportURL :
-      'https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v2-results/evidence/gateway.json';
+      'https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v3/evidence/gateway.json';
   }
 
   function showRun() {
@@ -109,9 +109,10 @@
     control.addEventListener('click', () => {
       const topic = control.dataset.topic;
       for (const button of controls) button.setAttribute('aria-pressed', String(button === control));
-      for (const entry of entries) entry.hidden = topic !== 'all' && entry.dataset.area !== topic;
+      for (const entry of entries) entry.hidden = topic === 'featured' ? !entry.hasAttribute('data-featured') : topic !== 'all' && entry.dataset.area !== topic;
     });
   }
+  filters.querySelector('[data-topic="featured"]').click();
   filters.hidden = false;
 })();
 

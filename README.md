@@ -1,6 +1,10 @@
 # Gurpreet Singh · Reliability and AI operations
 
-Portfolio V2 is based on `design/human-and-agent`. Open `index.html` directly. The portrait, controls, simulations and recorded results work offline. Publishing this branch does not replace the main site.
+Portfolio V3 is based on `design/portfolio-v2-results` at `0fc2b0b`. Open `index.html` directly. The portrait, controls, simulations and recorded results work offline. Publishing this branch does not replace the main site.
+
+## Portfolio V3
+
+The page is static. Serve the repository root or open `index.html` locally. Keep `Gurpreet-Singh-Resume.pdf` alongside the page. The career timeline and awards are first-person accounts. Architecture diagrams summarize public projects and are separate from employer environments. The project filter starts with four featured entries. All nine entries and all three designs remain available without JavaScript.
 
 ## Explore the site
 
@@ -30,4 +34,4 @@ To refresh the embedded snapshot, review the revision pins, dates, metrics and e
 
 The original portrait and incident interactions use `assets/css/duo.css` and `assets/js/duo.js`. The reporting interface and Gateway demo use `assets/css/results.css` and `assets/js/results.js`. The portrait is an AI illustration based on Gurpreet’s photos. Check the two interactive outlines when replacing the picture.
 
-The footer, evidence links and AI prompt reference `design/portfolio-v2-results`. Review those links before a branch rename or merge.
+The footer, evidence links and AI prompt reference `design/portfolio-v3`. Review those links before a branch rename or merge.
