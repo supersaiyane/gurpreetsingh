@@ -1,0 +1,27 @@
+{
+  "revision": "32b93180b825df4e7938ecb068eab81858df67ee",
+  "stages": [
+    {
+      "stage": "Healthy",
+      "A": 100,
+      "B": 0,
+      "circuit": "closed"
+    },
+    {
+      "stage": "After three failures",
+      "A": 0,
+      "B": 100,
+      "circuit": "open"
+    },
+    {
+      "stage": "After recovery",
+      "A": 100,
+      "B": 0,
+      "circuit": "closed"
+    }
+  ],
+  "availability_before_probe_result": [
+    true,
+    true
+  ]
+}

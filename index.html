@@ -23,7 +23,9 @@
   ]
 }</script>
   <link rel="stylesheet" href="assets/css/duo.css">
+  <link rel="stylesheet" href="assets/css/results.css">
   <script defer src="assets/js/duo.js"></script>
+  <script defer src="assets/js/results.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +42,7 @@
         <span>Gurpreet Singh</span>
       </a>
       <nav aria-label="Main" id="navigation">
-        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#about">About</a>
+        <a href="#results">Results</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#about">About</a>
       </nav>
       <div class="actions">
         <button id="ask" aria-label="Ask AI about me" class="btn outline" aria-haspopup="dialog"><svg class="icon"><use href="#stars"/></svg>Ask AI<span> about me</span></button>
@@ -54,9 +56,10 @@
       <div class="intro">
         <p class="byline">Gurpreet Singh <span aria-hidden="true">/</span> Senior Staff SRE</p>
         <h1 id="headline">I build systems<br>that <em>stay up.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17Q114 -6 296 13Q144 6 3 20Z" fill="currentColor"/></svg></em></h1>
-        <p class="lead">I’m a site reliability engineer at <strong>NatWest Group</strong>. I build tools that help engineers spot failures, understand what changed and decide when to let AI step in.</p>
+        <p class="lead">I’m a site reliability engineer at <strong>NatWest Group</strong>. I build tools that help engineers catch failures, decide which repairs need approval and keep AI services running.</p>
         <div class="links">
-          <a class="btn blue" href="#work">Explore my work <svg class="icon"><use href="#down"/></svg></a>
+          <a class="btn blue" href="#results">View test results <svg class="icon"><use href="#down"/></svg></a>
+          <a class="plain" href="#work">Try a simulation</a>
           <a class="plain" href="https://github.com/supersaiyane"><svg class="icon"><use href="#git"/></svg> GitHub <svg class="icon small"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -69,14 +72,68 @@
       </figure>
     </section>
 
+    <section class="results" id="results" aria-labelledby="result-title">
+      <div class="wrap">
+        <p class="label">01 &nbsp; / &nbsp; Engineering in numbers</p>
+        <div class="result-head">
+          <h2 id="result-title">Test results<span>.</span></h2>
+          <div class="switch" role="group" aria-label="Choose a project">
+            <button data-project="auto" aria-pressed="true" aria-controls="auto-report">Auto-Agent</button>
+            <button data-project="gateway" aria-pressed="false" aria-controls="gateway-report">Smart LLM Gateway</button>
+          </div>
+        </div>
+        <noscript><a href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md">Read the Auto-Agent report</a> · <a href="evidence/gateway.json">Read the Gateway output</a></noscript>
+        <div id="auto-report">
+          <div class="run-head">
+            <p class="stamp">Local Kubernetes tests · 17 Dec 2026</p>
+            <select id="run" aria-label="Select an Auto-Agent test run"></select>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <dl class="numbers" id="numbers"></dl>
+            <p class="interpretation" id="run-note"></p>
+          </div>
+          <details class="method">
+            <summary>What did these tests measure?</summary>
+            <p>These are results from the Auto-Agent project’s disposable test clusters. P95 is the time at or below which 95% of observations fell. The three runs used different workloads. None measures production availability or customer impact.</p>
+          </details>
+        </div>
+        <div id="gateway-report" hidden>
+          <div class="run-head"><p class="stamp">Component test · Mock Redis state · 27 Dec 2026</p></div>
+          <div class="routing-result">
+            <div><h3>Which node ranked first?</h3>
+              <p>Each phase ran the real adaptive router 100 times with fixed inputs. After three injected failures on A, the router preferred B. A returned to first place after a simulated recovery.</p>
+            </div>
+            <div id="rank-chart" aria-label="First choice by phase" role="group"></div>
+          </div>
+          <p class="interpretation">These are ranking decisions. No prompts reached Ollama. End-to-end latency, throughput and request success still need a live benchmark.</p>
+          <details class="method">
+            <summary>Reproduce the test</summary>
+            <p>The test supplied latencies of 100 ms for A and 250 ms for B, a three-failure threshold and a simulated 30-second timeout. It used a fixed random seed and an in-memory stand-in for Redis.</p>
+            <p><a href="evidence/check_gateway.py" download>Download the test script</a> · <a href="https://github.com/supersaiyane/smart_llm_gateway/blob/32b93180b825df4e7938ecb068eab81858df67ee/gateway/router.py">Read the router code</a> · <a href="#studies">See the open question</a></p>
+          </details>
+        </div>
+        <div class="sources">
+          <a class="plain" id="record-link" href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md">View source <svg class="icon small"><use href="#arrow"/></svg></a>
+          <button id="download" class="plain">Download results <svg class="icon small"><use href="#down"/></svg></button>
+        </div>
+      </div>
+    </section>
+
     <section class="feature" id="work" aria-labelledby="lab-title">
       <div class="wrap split">
         <div>
-          <p class="label">01 &nbsp; / &nbsp; Featured project</p>
+          <p class="label">02 &nbsp; / &nbsp; Kubernetes</p>
           <h2 id="lab-title">Auto-Agent<span>.</span></h2>
           <p>When a Kubernetes rollout goes wrong, what should a machine be allowed to fix? I built Auto-Agent to separate detection from action, with dry runs, scoped permissions and approval gates.</p>
           <p class="hint">Try a simulated incident. Pick a failure, read the evidence and decide whether to approve the fix.</p>
+          <details class="architecture">
+            <summary>How a repair gets approved</summary>
+            <p>Node agents collect evidence. An optional language model can suggest a diagnosis. A policy check limits which workloads the agent can change. Higher-risk repairs wait for a named approver, then the controller checks the target again.</p>
+            <p>The lab illustrates incident decisions. Regional failover and bypassing recommendations are examples for operators, outside Auto-Agent’s Kubernetes repair actions.</p>
+          </details>
+          <div class="sources"><a class="plain" href="#results" data-show="auto">Test results ↑</a>
           <a class="plain" href="https://github.com/supersaiyane/auto-agent-k8s">View on GitHub <svg class="icon"><use href="#arrow"/></svg></a>
+          </div>
         </div>
         <div class="lab">
           <div class="labtop"><span>Incident lab &nbsp; / &nbsp; Simulation</span><button id="reset">Reset ↺</button></div>
@@ -100,10 +157,59 @@
       </div>
     </section>
 
+    <section class="feature gateway" id="gateway" aria-labelledby="gateway-title">
+      <div class="wrap split">
+        <div>
+          <p class="label">03 &nbsp; / &nbsp; AI infrastructure</p>
+          <h2 id="gateway-title">Smart LLM<br>Gateway<span>.</span></h2>
+          <p>When a model server slows down, where should the next request go? I built a gateway that weighs latency, active requests and recent failures across Ollama nodes.</p>
+          <details class="architecture">
+            <summary>How routing works</summary>
+            <p>The router ranks replicas for the selected model. A circuit breaker can skip a failing replica. If all primary replicas fail, the gateway can try a configured fallback model. Health checks probe for recovery.</p>
+          </details>
+          <div class="sources"><a class="plain" href="#results" data-show="gateway">Test results ↑</a>
+          <a class="plain" href="https://github.com/supersaiyane/smart_llm_gateway">View on GitHub <svg class="icon"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="lab routing">
+          <div class="labtop"><span>Routing lab &nbsp; / &nbsp; Simulation</span><button id="restore">Reset ↺</button></div>
+          <div class="cases" role="group" aria-label="Change the simulated traffic">
+            <button data-route="slow" aria-pressed="false">Slow A</button>
+            <button data-route="down" aria-pressed="false">Stop A</button>
+            <button data-route="fallback" aria-pressed="false">Stop both</button>
+          </div>
+          <div class="sim-switch"><span>Traffic share</span>
+            <select id="strategy" aria-label="Simulated routing strategy"><option>Adaptive</option><option>Round robin</option></select>
+          </div>
+          <div aria-live="polite">
+            <div id="distribution"></div>
+            <p id="route-note"></p>
+          </div>
+          <button class="btn" id="recover" disabled>Restore nodes</button>
+          <small>Illustrative traffic splits. No requests leave your browser.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split block" id="studies">
+      <div><p class="label">04 &nbsp; / &nbsp; Case studies</p><h2>Failure notes<span>.</span></h2></div>
+      <div class="rows notes">
+        <details open><summary>Can an approval run twice?</summary>
+          <p>A controller lost leadership while a Job request was pending. The next controller read the stored claim and refused to repeat it. The test ended with one suspended Job, one reservation and one success record.</p>
+          <a href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md#L37">Read the failover test ↗</a>
+        </details>
+        <details><summary>When the test itself fails</summary>
+          <p>A recovery test treated normal pod scheduling as an unexpected change. The revised test allows the initial node assignment while rejecting a replacement pod, reassignment or container edits. All three faults recovered on the rerun.</p>
+          <a href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md#L7-L9">Read the regression report ↗</a>
+        </details>
+        <details><summary>Who gets the first retry?</summary>
+          <p>After the Gateway breaker timed out, two consecutive availability checks both returned true before either probe reported a result. The component test exposed an open question. Can concurrent callers reserve just one probe across gateway instances?</p>
+          <a href="https://github.com/supersaiyane/smart_llm_gateway/blob/32b93180b825df4e7938ecb068eab81858df67ee/gateway/circuit.py">Inspect the breaker ↗</a>
+        </details>
+      </div>
+    </section>
     <section class="wrap split block" id="projects">
-      <div><p class="label">02 &nbsp; / &nbsp; Open source</p><h2>Other builds<span>.</span></h2></div>
+      <div><p class="label">05 &nbsp; / &nbsp; Open source</p><h2>Other builds<span>.</span></h2></div>
       <div class="rows">
-        <a href="https://github.com/supersaiyane/smart_llm_gateway"><h3>Smart LLM Gateway <svg class="icon"><use href="#arrow"/></svg></h3><p>Route requests between Ollama nodes and shift traffic away from a model server when it stops responding.</p></a>
         <a href="https://github.com/supersaiyane/FinOps"><h3>Samaira Cloud Intelligence <svg class="icon"><use href="#arrow"/></svg></h3><p>See where cloud spend is going across AWS accounts and find resources that cost more than their usage warrants.</p></a>
         <a href="https://github.com/supersaiyane/fraud-detection-mlops"><h3>Fraud detection on AWS <svg class="icon"><use href="#arrow"/></svg></h3><p>Roll out new SageMaker models to a small share of traffic, watch for drift and roll back if performance drops.</p></a>
         <a class="plain" href="https://github.com/supersaiyane?tab=repositories">All public repositories <svg class="icon"><use href="#arrow"/></svg></a>
@@ -111,7 +217,7 @@
     </section>
     <section class="tint" id="experience">
       <div class="wrap split block">
-        <div><p class="label">03 &nbsp; / &nbsp; Experience</p><h2>14+ years in<br>engineering<span>.</span></h2></div>
+        <div><p class="label">06 &nbsp; / &nbsp; Experience</p><h2>14+ years in<br>engineering<span>.</span></h2></div>
         <div class="rows">
           <details open><summary>NatWest Group <small>2025 – Present</small></summary><p><strong>Senior Staff SRE</strong></p><p>I work with teams on service objectives, error budgets, observability and incident response for banking platforms.</p></details>
           <details><summary>Vertisystem <small>2018 – 2025</small></summary><p><strong>Technical Project Lead to Principal Cloud Architect</strong></p><p>I led cloud migrations, built Kubernetes platforms and helped teams standardize releases with Terraform, Argo CD and Helm.</p></details>
@@ -121,14 +227,14 @@
       </div>
     </section>
     <section class="wrap block split" id="writing">
-      <div><p class="label">04 &nbsp; / &nbsp; Writing</p><h2>Field notes<span>.</span></h2></div>
+      <div><p class="label">07 &nbsp; / &nbsp; Writing</p><h2>Field notes<span>.</span></h2></div>
       <div class="rows">
         <a href="https://supersaiyane.github.io/EngineeringBlueprints/"><h3>Engineering Blueprints <svg class="icon"><use href="#arrow"/></svg></h3><p>My guide to architectural decisions, cloud platforms and the tradeoffs behind reliable services.</p></a>
         <a href="https://medium.com/@gurpreet.singh_89"><h3>Articles on Medium <svg class="icon"><use href="#arrow"/></svg></h3><p>What I learn while building, operating and debugging distributed systems.</p></a>
       </div>
     </section>
     <section id="about" class="wrap split block">
-      <div><p class="label">05 &nbsp; / &nbsp; About</p><h2>The human<span>.</span></h2></div>
+      <div><p class="label">08 &nbsp; / &nbsp; About</p><h2>The human<span>.</span></h2></div>
       <div>
         <p>My first automation scripts at IBM saved people a few manual steps. Today I’m interested in the harder question of which steps should stay in human hands.</p>
         <p>At work, that means designing for the engineer who gets paged at 3 a.m. Outside work, I experiment with local AI models, build open-source tools and write about the decisions behind them.</p>
@@ -138,19 +244,126 @@
   </main>
   <footer id="contact">
     <div class="wrap">
-      <p class="label">06 &nbsp; / &nbsp; Contact</p>
+      <p class="label">09 &nbsp; / &nbsp; Contact</p>
       <h2>Let’s talk.</h2>
       <a class="plain" href="mailto:senghgurpreett@gmail.com">senghgurpreett@gmail.com <svg class="icon"><use href="#arrow"/></svg></a>
-      <div class="foot"><span>© 2026 Gurpreet Singh</span><a href="https://www.linkedin.com/in/gurpreettsengh/">LinkedIn</a><a href="https://github.com/supersaiyane">GitHub</a><a href="https://github.com/supersaiyane/gurpreetsingh/tree/design/human-and-agent">Site source</a><a href="#top">Back to top ↑</a></div>
+      <div class="foot"><span>© 2026 Gurpreet Singh</span><a href="https://www.linkedin.com/in/gurpreettsengh/">LinkedIn</a><a href="https://github.com/supersaiyane">GitHub</a><a href="https://github.com/supersaiyane/gurpreetsingh/tree/design/portfolio-v2-results">Site source</a><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
   <dialog aria-labelledby="ai-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="ai-title">Ask AI about me</h2>
     <p>Choose an assistant to open this prompt in a new tab. You can edit it before sending.</p>
-    <textarea aria-label="Question for the assistant" rows="7">Read Gurpreet Singh’s portfolio at https://github.com/supersaiyane/gurpreetsingh/blob/design/human-and-agent/index.html and his open-source projects at https://github.com/supersaiyane/auto-agent-k8s and https://github.com/supersaiyane/smart_llm_gateway. How does he approach site reliability and AI-assisted operations? Cite accessible sources and distinguish simulations from reported results.</textarea>
+    <textarea aria-label="Question for the assistant" rows="7">Read Gurpreet Singh’s portfolio at https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v2-results/index.html and his open-source projects at https://github.com/supersaiyane/auto-agent-k8s and https://github.com/supersaiyane/smart_llm_gateway. How does he approach site reliability and AI-assisted operations? Check the Auto-Agent test record at https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md and Gateway component output at https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v2-results/evidence/gateway.json. Cite accessible sources. Distinguish simulations, mocked component checks, lab results and any verified production outcomes.</textarea>
     <div class="links"><a class="btn blue" id="chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a><a class="btn outline" id="claude" target="_blank" rel="noopener noreferrer">Claude ↗</a><button class="plain" id="copy">Copy prompt</button></div>
     <small role="status" id="feedback"></small>
   </dialog>
+  <script type="application/json" id="records">
+{
+  "auto": {
+    "revision": "81d07444a93b3763df19c320ce5d7537beb818f2",
+    "date": "2026-12-17",
+    "runs": [
+      {
+        "id": 49,
+        "name": "Detection under load",
+        "metrics": [
+          [
+            "18,000",
+            "Synthetic updates"
+          ],
+          [
+            "60/60",
+            "Incidents detected"
+          ],
+          [
+            "9.08 ms",
+            "P95 detection time"
+          ],
+          [
+            "15.00 s",
+            "Controller recovery"
+          ]
+        ],
+        "note": "The test ran for 30 minutes. The watcher recovered in 15.01 seconds. An earlier attempt missed one incident. Its cause remains unresolved in the report."
+      },
+      {
+        "id": 51,
+        "name": "Regression suite",
+        "metrics": [
+          [
+            "16/16",
+            "Suites passed"
+          ],
+          [
+            "95.1%",
+            "Go coverage"
+          ],
+          [
+            "60",
+            "Incidents detected"
+          ],
+          [
+            "8.96 ms",
+            "P95 detection time"
+          ]
+        ],
+        "note": "The batch included 18,000 synthetic updates and ten configuration reload scenarios. Detection time measures how quickly the agent noticed a fault. Recovery took longer."
+      },
+      {
+        "id": 52,
+        "name": "Recovery and policy",
+        "metrics": [
+          [
+            "3/3",
+            "Faults recovered"
+          ],
+          [
+            "36",
+            "Policy writes retained"
+          ],
+          [
+            "18",
+            "Conflict retries"
+          ],
+          [
+            "≤ 0.1 ms",
+            "P95 queue delay"
+          ]
+        ],
+        "note": "The queue delay covers 111 observations inside the watcher. It measures only one part of detection. The agent rejected a repeated request after the first reservation succeeded."
+      }
+    ]
+  },
+  "gateway": {
+    "revision": "32b93180b825df4e7938ecb068eab81858df67ee",
+    "stages": [
+      {
+        "stage": "Healthy",
+        "A": 100,
+        "B": 0,
+        "circuit": "closed"
+      },
+      {
+        "stage": "After three failures",
+        "A": 0,
+        "B": 100,
+        "circuit": "open"
+      },
+      {
+        "stage": "After recovery",
+        "A": 100,
+        "B": 0,
+        "circuit": "closed"
+      }
+    ],
+    "availability_before_probe_result": [
+      true,
+      true
+    ],
+    "date": "2026-12-27"
+  }
+}
+  </script>
 </body>
 </html>
