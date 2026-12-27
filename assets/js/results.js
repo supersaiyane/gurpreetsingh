@@ -121,17 +121,10 @@
   const slides = Array.from(track.children);
   const count = carousel.querySelector('#quote-number');
   const format = value => String(value).padStart(2, '0');
-  const picker = carousel.querySelector('#choose-quote');
-  slides.forEach((slide, i) => {
-    const author = slide.querySelector('strong').textContent;
-    const date = slide.querySelector('time').textContent;
-    picker.add(new Option(author + ' · ' + date, String(i)));
-  });
   let index = 0;
 
   function move(step) {
     index = (index + step + slides.length) % slides.length;
-    picker.selectedIndex = index;
     if (step) track.dataset.direction = step > 0 ? 'next' : 'prev';
     slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== index)));
     count.textContent = format(index + 1) + ' / ' + format(slides.length);
@@ -139,9 +132,7 @@
 
   carousel.querySelector('#prev-quote').addEventListener('click', () => move(-1));
   carousel.querySelector('#next-quote').addEventListener('click', () => move(1));
-  picker.addEventListener('change', () => move(picker.selectedIndex - index));
   carousel.addEventListener('keydown', event => {
-    if (event.target === picker) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -163,6 +154,5 @@
   }, {passive:true});
 
   move(0);
-  picker.hidden = false;
   carousel.querySelector('.rec-controls').hidden = false;
 })();
