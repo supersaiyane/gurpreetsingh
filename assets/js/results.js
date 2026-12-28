@@ -21,7 +21,8 @@
       get(button.getAttribute('aria-controls')).hidden = button.dataset.project !== key;
     }
     source.href = key === 'auto' ? reportURL :
-      'https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v3/evidence/gateway.json';
+      'https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v3/evidence/' + key + '.json';
+    get('record-label').textContent = key === 'keel' ? 'View lab summary' : 'View source';
   }
 
   function showRun() {

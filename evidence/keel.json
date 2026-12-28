@@ -1,0 +1,40 @@
+{
+  "project": "Keel",
+  "date": "2026-09-28",
+  "evidence": "Author-reported integration test on a running lab stack",
+  "record": "One incident, end to end (private project walkthrough)",
+  "input": "Three synthetic alerts sent to the Alertmanager webhook",
+  "containers": 47,
+  "test_alerts": 3,
+  "distinct_incidents": 2,
+  "events": [
+    {
+      "signal": "HighErrorRate",
+      "result": "deduplicated",
+      "incident": "A"
+    },
+    {
+      "signal": "HighLatency",
+      "result": "admitted",
+      "incident": "B"
+    },
+    {
+      "signal": "ErrorSpike",
+      "result": "clustered",
+      "incident": "A"
+    }
+  ],
+  "audit_stages_per_incident": 6,
+  "audit_stages": [
+    "triage",
+    "investigation",
+    "runbook",
+    "approval",
+    "remediation decision",
+    "notification"
+  ],
+  "template_based_analyses": 2,
+  "model_generated_analyses": 0,
+  "executed_repairs": 0,
+  "limits": "Single lab run. The remediation step recorded a gated plan. Model reasoning, suppression, repair execution and production impact were outside this run."
+}

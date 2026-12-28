@@ -87,7 +87,7 @@
         <a href="#experience"><strong>14+</strong>Years in engineering</a>
         <a href="#projects"><strong>09</strong>Selected projects</a>
         <a href="#writing"><strong>30</strong>Chapters in my book</a>
-        <a href="#results" data-show="auto"><strong>03</strong>Kubernetes lab runs</a>
+        <a href="#results"><strong>03</strong>Projects with test results</a>
       </div>
     </section>
 
@@ -245,6 +245,25 @@
         <a class="blue btn" href="#results">View test results <svg class="icon small"><use href="#down"/></svg></a>
         <a class="plain" href="#work">Try a simulation <svg class="icon small"><use href="#down"/></svg></a>
       </div>
+      <section class="ongoing" id="ongoing" aria-labelledby="ongoing-title">
+        <h3 id="ongoing-title">Ongoing work<span>.</span></h3>
+        <div class="in-progress">
+          <article>
+            <small>Incident response · In development</small>
+            <h4>Keel</h4>
+            <p>How can an on-call engineer tell why an alert became an incident? I’m building a pipeline that groups related alerts, checks telemetry and records each decision, including why a proposed repair waited for approval.</p>
+            <a class="plain" href="#results" data-show="keel">Explore Keel’s lab results <svg class="icon small"><use href="#down"/></svg></a>
+          </article>
+          <article>
+            <small>Linux desktop · Prototype</small>
+            <h4>Sentinel OS</h4>
+            <p>I’m building a Fedora KDE desktop that separates everyday work, experiments and sensitive files into virtual machines. The goal is to make network access and file sharing clear to people new to Linux.</p>
+            <details><summary>What I’m testing</summary>
+              <p>I’ve tested virtual disk creation, VM startup and shutdown in a lab. I’m now working on installer recovery and host compatibility. Hardware support and isolation still need validation before release.</p>
+            </details>
+          </article>
+        </div>
+      </section>
     </section>
     <section class="results" id="results" aria-labelledby="result-title">
       <div class="wrap">
@@ -254,10 +273,11 @@
           <div class="switch" role="group" aria-label="Choose a project">
             <button data-project="auto" aria-pressed="true" aria-controls="auto-report">Auto-Agent</button>
             <button data-project="gateway" aria-pressed="false" aria-controls="gateway-report">Smart LLM Gateway</button>
+            <button data-project="keel" aria-pressed="false" aria-controls="keel-report">Keel</button>
           </div>
         </div>
-        <p class="lab-intro">These runs measure local Kubernetes behavior and routing decisions with mocked state. Production availability remains unmeasured here. Try the <a href="#work">Kubernetes</a> and <a href="#gateway">AI routing</a> simulations below.</p>
-        <noscript><a href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md">Read the Auto-Agent report</a> · <a href="evidence/gateway.json">Read the Gateway output</a></noscript>
+        <p class="lab-intro">Compare local Kubernetes tests, a routing check with mocked state and Keel’s incident walkthrough. These tests don’t measure production availability. Try the <a href="#work">Kubernetes</a> and <a href="#gateway">AI routing</a> simulations below.</p>
+        <noscript><a href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md">Read the Auto-Agent report</a> · <a href="evidence/gateway.json">Read the Gateway output</a> · <a href="evidence/keel.json">Read the Keel summary</a></noscript>
         <div id="auto-report">
           <div class="run-head">
             <p class="stamp">Local Kubernetes tests · 17 Dec 2026</p>
@@ -287,8 +307,34 @@
             <p><a href="evidence/check_gateway.py" download>Download the test script</a> · <a href="https://github.com/supersaiyane/smart_llm_gateway/blob/32b93180b825df4e7938ecb068eab81858df67ee/gateway/router.py">Read the router code</a> · <a href="#studies">See the open question</a></p>
           </details>
         </div>
+        <div id="keel-report" hidden>
+          <div class="run-head"><p class="stamp">Keel · Reported lab integration test · 28 Sep 2026</p></div>
+          <dl class="numbers">
+            <div><dt>Test alerts sent</dt><dd>3</dd></div>
+            <div><dt>Distinct incidents</dt><dd>2</dd></div>
+            <div><dt>Stages logged per incident</dt><dd>6</dd></div>
+            <div><dt>Repairs executed</dt><dd>0</dd></div>
+          </dl>
+          <div class="keel-story">
+            <div>
+              <h3>Why three alerts led to two incidents</h3>
+              <p>Keel matched the first alert to an existing incident. The second opened a new one. Keel grouped the third with the first, even though it reported a different signal.</p>
+            </div>
+            <ol aria-label="Alert decisions">
+              <li><span>High error rate</span><strong>Matched A</strong></li>
+              <li><span>High latency</span><strong>Opened B</strong></li>
+              <li><span>Error spike</span><strong>Grouped with A</strong></li>
+            </ol>
+          </div>
+          <p class="interpretation"><strong>Both analyses used templates.</strong> No language model generated a diagnosis. Keel recorded a proposed repair at the approval step and made no system changes.</p>
+          <details class="method">
+            <summary>How the run was measured</summary>
+            <p>I sent three synthetic alerts through the Alertmanager webhook on a running 47-container lab stack. The audit trail covered triage, investigation, runbook selection, approval, the repair decision and notification for both incidents.</p>
+            <p>The downloadable summary comes from my private test record. This run didn’t test alert suppression, model accuracy or recovery in production.</p>
+          </details>
+        </div>
         <div class="sources">
-          <a class="plain" id="record-link" href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md">View source <svg class="icon small"><use href="#arrow"/></svg></a>
+          <a class="plain" id="record-link" href="https://github.com/supersaiyane/auto-agent-k8s/blob/81d07444a93b3763df19c320ce5d7537beb818f2/tasks/STATUS.md"><span id="record-label">View source</span> <svg class="icon small"><use href="#arrow"/></svg></a>
           <button id="download" class="plain">Download results <svg class="icon small"><use href="#down"/></svg></button>
         </div>
       </div>
@@ -670,7 +716,7 @@ Start with his portfolio at https://github.com/supersaiyane/gurpreetsingh/blob/d
 
 Draw on different career stages and several original projects. Look across cloud architecture, platform engineering, reliability, security, cost, automation and AI. Look for evidence of delivery ownership, mentoring, and cross-team influence. Explain the tradeoffs he makes, how he works with teams and what he teaches others. Use concrete examples to show what connects his work and where his approach has changed.
 
-Cite accessible sources. Credit his contributions accurately, especially in forks and team projects. Separate career claims, proposals, simulations and test results from verified production impact. Flag gaps in the evidence.</textarea>
+Cite accessible sources. Treat Keel’s published lab summary as self-reported and Sentinel OS as a prototype. Credit his contributions accurately, especially in forks and team projects. Separate career claims, proposals, simulations and test results from verified production impact. Flag gaps in the evidence.</textarea>
     <div class="links"><a class="btn blue" id="chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a><a class="btn outline" id="claude" target="_blank" rel="noopener noreferrer">Claude ↗</a><button class="plain" id="copy">Copy prompt</button></div>
     <small role="status" id="feedback"></small>
   </dialog>
@@ -778,6 +824,46 @@ Cite accessible sources. Credit his contributions accurately, especially in fork
       true
     ],
     "date": "2026-12-27"
+  },
+  "keel": {
+    "project": "Keel",
+    "date": "2026-09-28",
+    "evidence": "Author-reported integration test on a running lab stack",
+    "record": "One incident, end to end (private project walkthrough)",
+    "input": "Three synthetic alerts sent to the Alertmanager webhook",
+    "containers": 47,
+    "test_alerts": 3,
+    "distinct_incidents": 2,
+    "events": [
+      {
+        "signal": "HighErrorRate",
+        "result": "deduplicated",
+        "incident": "A"
+      },
+      {
+        "signal": "HighLatency",
+        "result": "admitted",
+        "incident": "B"
+      },
+      {
+        "signal": "ErrorSpike",
+        "result": "clustered",
+        "incident": "A"
+      }
+    ],
+    "audit_stages_per_incident": 6,
+    "audit_stages": [
+      "triage",
+      "investigation",
+      "runbook",
+      "approval",
+      "remediation decision",
+      "notification"
+    ],
+    "template_based_analyses": 2,
+    "model_generated_analyses": 0,
+    "executed_repairs": 0,
+    "limits": "Single lab run. The remediation step recorded a gated plan. Model reasoning, suppression, repair execution and production impact were outside this run."
   }
 }
   </script>

@@ -1,4 +1,4 @@
-"""Refresh the portfolio's offline report from the pinned Auto-Agent record and Gateway output."""
+"""Refresh the portfolio's offline report from the Auto-Agent record, Gateway output and Keel summary."""
 import argparse
 import json
 from pathlib import Path
@@ -27,6 +27,10 @@ def report(repo):
     gw = json.loads((HERE / 'gateway.json').read_text())
     if [s['A'] for s in gw['stages']] != [100, 0, 100] or gw['availability_before_probe_result'] != [True, True]:
         raise ValueError('Review the routing conclusions before publishing changed results.')
+    keel = json.loads((HERE / 'keel.json').read_text())
+    if (keel['test_alerts'], keel['distinct_incidents'], keel['audit_stages_per_incident'],
+            keel['template_based_analyses'], keel['executed_repairs'], keel['model_generated_analyses']) != (3, 2, 6, 2, 0, 0):
+        raise ValueError('Review the Keel incident walkthrough before changing its summary.')
     return {
         'auto': {'revision': AUTO, 'date': '2026-12-17', 'runs': [
             {'id': 49, 'name': 'Detection under load', 'metrics': [
@@ -40,7 +44,8 @@ def report(repo):
                 [recovered, 'Faults recovered'], [writes, 'Policy writes retained'], [retries, 'Conflict retries'], ['≤ '+bound+' ms', 'P95 queue delay']],
              'note': f'The queue delay covers {observations} observations inside the watcher. It measures only one part of detection. The agent rejected a repeated request after the first reservation succeeded.'}
         ]},
-        'gateway': dict(gw, date='2026-12-27')
+        'gateway': dict(gw, date='2026-12-27'),
+        'keel': keel
     }
 
 
