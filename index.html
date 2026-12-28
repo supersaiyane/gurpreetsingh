@@ -29,12 +29,14 @@
   <meta property="og:title" content="Gurpreet Singh | Senior Staff SRE and Cloud Architect">
   <meta property="og:description" content="How I lead cloud migrations, design release workflows and test recovery in Kubernetes.">
   <meta property="og:type" content="profile">
-  <meta property="og:image" content="https://raw.githubusercontent.com/supersaiyane/gurpreetsingh/design/portfolio-v3/assets/img/human-agent.webp">
+  <meta property="og:image" content="https://raw.githubusercontent.com/supersaiyane/gurpreetsingh/design/portfolio-v4/assets/img/human-agent.webp">
   <meta property="og:image:alt" content="Gurpreet Singh with his illustrated AI agent">
   <meta name="twitter:card" content="summary">
   <script defer src="assets/js/portfolio.js"></script>
   <script defer src="assets/js/duo.js"></script>
   <script defer src="assets/js/results.js"></script>
+  <link rel="stylesheet" href="assets/css/explore.css">
+  <script defer src="assets/js/explore.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +53,7 @@
         <span>Gurpreet Singh</span>
       </a>
       <nav aria-label="Main" id="navigation">
-        <a href="#experience">Career</a><a href="#systems">Architecture</a><a href="#projects">Projects</a><a href="#results">Results</a><a href="#writing">Writing</a><a href="#about">About</a>
+        <a href="#experience">Career</a><a href="#explore" class="explore-nav">Explore</a><a href="#systems">Architecture</a><a href="#projects">Projects</a><a href="#results">Results</a><a href="#writing">Writing</a><a href="#about">About</a>
         <a class="mobile" href="#leadership">Leadership</a><a class="mobile" href="#contact">Contact</a>
       </nav>
       <div class="actions">
@@ -67,8 +69,17 @@
         <p class="byline">Cloud Architect <span>/</span> Engineering Leader <span>/</span> Coder &amp; SRE</p>
         <h1 id="headline">I build platforms<br>teams can <em>trust.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17Q114 -6 296 13Q144 6 3 20Z" fill="currentColor"/></svg></em></h1>
         <p class="lead">I’m Gurpreet Singh, Senior Staff SRE at <strong>NatWest Group</strong>. In 14+ years of engineering, I’ve designed systems for peak travel demand, led cloud migrations and helped banking teams measure reliability through their customers’ experience.</p>
+        <div id="perspective" hidden>
+          <label for="audience">View as</label>
+          <select id="audience">
+            <option value="all">Everyone</option><option value="hire">Recruiter</option>
+            <option value="cto">CTO</option><option value="engineer">Engineer</option>
+            <option value="partner">Collaborator</option>
+          </select>
+          <a href="#explore" id="quick">Interactive demos ↓</a>
+        </div>
         <div class="links">
-          <a class="btn blue" href="#experience">Explore my work <svg class="icon"><use href="#down"/></svg></a>
+          <a class="btn blue" href="#experience" id="primary"><span>Explore my work</span> <svg class="icon"><use href="#down"/></svg></a>
           <a class="plain" href="Gurpreet-Singh-Resume.pdf" download>Download resume <svg class="icon small"><use href="#down"/></svg></a>
           <a class="plain" href="https://github.com/supersaiyane" aria-label="GitHub profile"><svg class="icon"><use href="#git"/></svg> GitHub</a>
         </div>
@@ -82,6 +93,7 @@
       </figure>
     </section>
 
+    <div class="shortlist wrap" role="navigation" aria-label="Suggested sections" hidden></div>
     <section class="glance" aria-label="At a glance">
       <div class="wrap">
         <a href="#experience"><strong>14+</strong>Years in engineering</a>
@@ -120,6 +132,91 @@
       </div>
     </section>
 
+    <section id="impact" class="wrap" aria-labelledby="impact-title">
+      <p class="label">Delivery &amp; business impact</p>
+      <h2 id="impact-title">What changed for teams<span>.</span></h2>
+      <p class="impact-note">Three examples from my work in industry. Each links to the delivery story behind it.</p>
+      <div class="outcomes">
+        <article><small>Banking / Reliability</small><h3>Release decisions</h3>
+          <p>I helped service owners connect error budgets to customer journeys. Teams could use the rate of failed transactions to decide when a release needed to pause.</p>
+          <a href="#bank-story">Read the banking example ↓</a></article>
+        <article><small>Cloud / Delivery</small><h3>Self-service infrastructure</h3>
+          <p>I turned repeated provisioning work into reusable Terraform modules and Backstage workflows. Teams could start from a shared template and review a release in Git.</p>
+          <a href="#cloud-story">Follow the migration ↓</a></article>
+        <article><small>Travel / Operations</small><h3>Peak booking demand</h3>
+          <p>I brought service logs and infrastructure metrics together and trained engineers to use them. A team investigating a booking failure could follow it across both layers.</p>
+          <a href="#travel-story">See the travel example ↓</a></article>
+      </div>
+      <a href="#recommendation-title" class="plain peer">Colleagues on my delivery and leadership ↓</a>
+    </section>
+    <section id="explore" class="labspace" aria-labelledby="explore-title" hidden>
+      <div class="wrap">
+        <p class="label">Interactive engineering</p>
+        <h2 id="explore-title">How would you decide<span>?</span></h2>
+        <div id="tool-choice" role="group" aria-label="Explore my work">
+          <button data-tool="studio" aria-controls="studio" aria-pressed="true">System design</button>
+          <button data-tool="people" aria-controls="people" aria-pressed="false">Leadership</button>
+          <button data-tool="incident" aria-controls="incident" aria-pressed="false">Incident commander</button>
+          <button data-tool="centre" aria-controls="centre" aria-pressed="false">Command centre</button>
+          <button data-tool="radar" aria-controls="radar" aria-pressed="false">Technology radar</button>
+        </div>
+        <div class="desk" id="studio">
+          <div class="settings">
+            <label for="system">System design studio</label>
+            <select id="system"><option>Banking platform</option><option>Travel booking</option><option>Enterprise Kubernetes</option><option>AI inference</option><option>Cloud cost optimization</option></select>
+            <label for="traffic">Peak requests / second <output for="traffic" id="traffic-val"></output></label>
+            <input id="traffic" type="range" min="100" max="10000" step="100" value="2000">
+            <label for="slo">Availability target</label>
+            <select id="slo"><option value="1">99.9% · Two zones</option><option selected value="2">99.95% · Warm standby</option><option value="3">99.99% · Dual region</option></select>
+            <label for="budget">Monthly budget <output for="budget" id="budget-val"></output></label>
+            <input type="range" id="budget" min="500" max="30000" step="500" value="5000">
+            <button class="quiet" id="design-reset">Reset inputs ↺</button>
+          </div>
+          <div class="readout">
+            <small>Illustrative design / Simulated costs in USD</small>
+            <div id="topology"></div>
+            <div id="capacity" aria-live="polite"></div>
+            <p id="constraint"></p>
+            <details><summary>How the estimate works</summary><p id="formula"></p></details>
+          </div>
+        </div>
+        <div class="desk" id="people" hidden>
+          <div><small>Leadership exercise / Fictional scenarios</small>
+            <label for="dilemma">Choose a challenge</label><select id="dilemma"></select>
+            <p id="brief"></p><div id="lead-options" class="alternatives"></div>
+          </div>
+          <div id="lead-result" class="readout" aria-live="polite"></div>
+        </div>
+        <div class="desk" id="incident" hidden>
+          <div><small>Incident commander / Simulation</small>
+            <label for="outage">On-call scenario</label>
+            <select id="outage"><option>Checkout errors</option><option>Regional outage</option><option>Traffic surge</option><option>Conflicting signals</option></select>
+            <div id="signals"></div>
+            <div class="actions4" role="group" aria-label="Incident response">
+              <button>Roll back</button><button>Fail over</button><button>Scale out</button><button>Investigate</button>
+            </div>
+            <button id="restart" class="quiet">Start over ↺</button>
+          </div>
+          <div class="readout" id="decision" aria-live="polite"></div>
+        </div>
+        <div id="centre" class="desk stack" hidden>
+          <div class="toolbar"><div><small>Engineering command centre</small><h3>Evidence and activity</h3></div>
+            <button class="refresh" id="refresh">Refresh GitHub ↻</button></div>
+          <div id="history"></div>
+          <details id="repo-list" open><summary>Public repository activity</summary>
+            <p id="sync" role="status"></p><div id="repos"></div>
+          </details>
+          <a class="jump" href="#ongoing">Ongoing work · Keel and Sentinel OS ↓</a>
+        </div>
+        <div id="radar" class="desk" hidden>
+          <div><small>Technology radar / Select a discipline</small>
+            <div id="disciplines"></div>
+            <p>Rings show where I use each technology. They don’t measure proficiency.</p>
+          </div>
+          <div class="readout"><div id="radial"></div><div id="radar-info" aria-live="polite"></div></div>
+        </div>
+      </div>
+    </section>
     <section id="leadership" class="wrap split block" aria-labelledby="lead-title">
       <div><p class="label">02 &nbsp; / &nbsp; Leadership &amp; delivery</p>
         <h2 id="lead-title">How I lead<br>delivery<span>.</span></h2>
@@ -416,18 +513,18 @@
       <div><p class="label">08 &nbsp; / &nbsp; Case studies</p><h2>Decisions under<br>pressure<span>.</span></h2>
         <p class="writing-intro">The first three stories come from my work in industry. The last three follow specific tests in my open-source projects.</p></div>
       <div class="rows notes">
-        <details open><summary>Making releases repeatable</summary>
+        <details id="cloud-story" open><summary>Making releases repeatable</summary>
           <p><strong>Vertisystem / Cloud migration</strong></p>
           <p>Moving an application to Kubernetes left a second problem. Every service team needed a reliable way to make the next change. I built reusable Terraform modules, Backstage workflows and a GitOps release process with Argo CD.</p>
           <p>Teams could provision infrastructure from a shared starting point and review a change in Git before it reached the cluster. Keeping that history also gave the on-call engineer a place to start when a release went wrong.</p>
           <a href="#systems" data-jump="delivery">Explore a related reference design ↑</a>
         </details>
-        <details><summary>Preparing for a booking surge</summary>
+        <details id="travel-story"><summary>Preparing for a booking surge</summary>
           <p><strong>MakeMyTrip / Travel infrastructure</strong></p>
           <p>A surge in bookings can expose problems that stay hidden during normal traffic. As we moved services into containers on AWS, I worked on the infrastructure and built centralized monitoring with CloudWatch and ELK.</p>
           <p>Engineers could investigate a service using its logs alongside infrastructure metrics. I also trained teams to operate the services after the migration.</p>
         </details>
-        <details><summary>When a dashboard looks healthy</summary>
+        <details id="bank-story"><summary>When a dashboard looks healthy</summary>
           <p><strong>Banking / Reliability practice</strong></p>
           <p>A healthy server can still leave a customer unable to complete a transaction. I worked with teams to define service objectives and used alerts that measure how quickly a service consumes its error budget over different time windows.</p>
           <p>That gave service owners a shared way to discuss both sudden failures and a slow decline in reliability when planning a release.</p>
@@ -482,6 +579,25 @@
             <p>Why green charts can hide a broken customer journey, and how to connect telemetry to what users experience.</p>
           </a>
           <a class="plain" href="https://medium.com/@gurpreet.singh_89">More on Medium <svg class="icon small"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="principles tint" aria-labelledby="principle-title" id="principles">
+      <div class="wrap split block">
+        <div><p class="label">Engineering philosophy</p><h2 id="principle-title">What I ask<br>before we ship<span>.</span></h2></div>
+        <div class="rows notes">
+          <details open><summary>Can we undo this change?</summary>
+            <p>I want the rollback path reviewed alongside the release. If a data migration makes rollback unsafe, I ask for a staged cutover and a tested recovery plan.</p>
+            <a href="#cloud-story">Release decisions ↑</a></details>
+          <details><summary>Who can stop the automation?</summary>
+            <p>I let a model suggest a cause. I want policy to limit the action, a person to own the risk and an audit trail to show why a repair ran or stopped.</p>
+            <a href="#results" data-show="keel">See Keel’s decision record ↑</a></details>
+          <details><summary>Can someone else run it at 3 a.m.?</summary>
+            <p>If only the original author can recover the service, the handover is unfinished. I ask a teammate to walk through the runbook and point out the first unclear instruction.</p>
+            <a href="#leadership">How I hand over ownership ↑</a></details>
+          <details><summary>What will the customer notice?</summary>
+            <p>I start with what someone is trying to finish, such as a payment or a booking. Then I work backwards to the signals that tell us when that journey breaks.</p>
+            <a href="#bank-story">Read the reliability story ↑</a></details>
         </div>
       </div>
     </section>
@@ -703,7 +819,7 @@ I strongly believe that his positive attitude and the zeal to deliver his best w
         <a class="btn outline" href="Gurpreet-Singh-Resume.pdf" download>Download resume ↓</a>
         <span role="status" id="copy-status"></span>
       </div>
-      <div class="foot"><span>© 2026 Gurpreet Singh</span><a href="https://www.linkedin.com/in/gurpreettsengh/">LinkedIn</a><a href="https://github.com/supersaiyane">GitHub</a><a href="https://github.com/supersaiyane/gurpreetsingh/tree/design/portfolio-v3">Site source</a><a href="#top">Back to top ↑</a></div>
+      <div class="foot"><span>© 2026 Gurpreet Singh</span><a href="https://www.linkedin.com/in/gurpreettsengh/">LinkedIn</a><a href="https://github.com/supersaiyane">GitHub</a><a href="https://github.com/supersaiyane/gurpreetsingh/tree/design/portfolio-v4">Site source</a><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
   <dialog aria-labelledby="ai-title">
@@ -712,11 +828,11 @@ I strongly believe that his positive attitude and the zeal to deliver his best w
     <p>Choose an assistant to open this prompt in a new tab. You can edit it before sending.</p>
     <textarea aria-label="Question for the assistant" rows="7">Who is Gurpreet Singh as an engineer, architect and technical leader? How has his work evolved, what kinds of problems does he take on, and how does he make difficult engineering decisions?
 
-Start with his portfolio at https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v3/index.html. Explore his public work at https://github.com/supersaiyane, his Engineering Blueprints at https://supersaiyane.github.io/EngineeringBlueprints/ and his published writing.
+Start with his portfolio at https://github.com/supersaiyane/gurpreetsingh/blob/design/portfolio-v4/index.html. Explore his public work at https://github.com/supersaiyane, his Engineering Blueprints at https://supersaiyane.github.io/EngineeringBlueprints/ and his published writing.
 
 Draw on different career stages and several original projects. Look across cloud architecture, platform engineering, reliability, security, cost, automation and AI. Look for evidence of delivery ownership, mentoring, and cross-team influence. Explain the tradeoffs he makes, how he works with teams and what he teaches others. Use concrete examples to show what connects his work and where his approach has changed.
 
-Cite accessible sources. Treat Keel’s published lab summary as self-reported and Sentinel OS as a prototype. Credit his contributions accurately, especially in forks and team projects. Separate career claims, proposals, simulations and test results from verified production impact. Flag gaps in the evidence.</textarea>
+Cite accessible sources. Treat the design studio, leadership exercises and incident commander as illustrations of decision-making. Treat Keel’s published lab summary as self-reported and Sentinel OS as a prototype. Credit his contributions accurately, especially in forks and team projects. Separate career claims, proposals, simulations and test results from verified production impact. Flag gaps in the evidence.</textarea>
     <div class="links"><a class="btn blue" id="chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a><a class="btn outline" id="claude" target="_blank" rel="noopener noreferrer">Claude ↗</a><button class="plain" id="copy">Copy prompt</button></div>
     <small role="status" id="feedback"></small>
   </dialog>

@@ -1,8 +1,16 @@
 # Gurpreet Singh · Reliability and AI operations
 
-Portfolio V3 is based on `design/portfolio-v2-results` at `0fc2b0b`. Open `index.html` directly. The portrait, controls, simulations and recorded results work offline. Publishing this branch does not replace the main site.
+Portfolio V4 extends `design/portfolio-v3` at `8f353b4`. Open `index.html` directly. The portrait, controls, simulations and recorded results work offline. Publishing this branch does not replace the main site.
 
-## Portfolio V3
+## Portfolio V4
+
+Choose an audience in the introduction for suggested links and a starting exercise. The full page remains available. Link directly to #studio, #people, #incident, #centre or #radar. The leadership and incident exercises are fictional. The design studio uses illustrative monthly unit costs and capacity assumptions, not vendor pricing or guaranteed availability. Career stories are first-person accounts.
+
+The command centre shows the pinned test snapshots separately from public GitHub activity. It refreshes repository metadata and releases when opened on a hosted page. Local files use the embedded snapshot until you press Refresh GitHub. Offline and rate-limited visitors retain the snapshot. No credentials are required. Private repositories are excluded from metadata requests.
+
+V4 uses assets/css/explore.css and assets/js/explore.js. Use python3 tools/standalone.py to produce Gurpreet-Portfolio-V4.html with local scripts, styles, images, the resume and the test script embedded.
+
+## Existing features
 
 The page is static. Serve the repository root or open `index.html` locally. Keep `Gurpreet-Singh-Resume.pdf` alongside the page. The career timeline and awards are first-person accounts. Architecture diagrams summarize public projects and are separate from employer environments. The project filter starts with four featured entries. All nine entries and all three designs remain available without JavaScript.
 
@@ -37,4 +45,8 @@ To refresh the embedded snapshot, review the revision pins, dates, metrics and e
 
 The original portrait and incident interactions use `assets/css/duo.css` and `assets/js/duo.js`. The reporting interface and Gateway demo use `assets/css/results.css` and `assets/js/results.js`. The portrait is an AI illustration based on Gurpreet’s photos. Check the two interactive outlines when replacing the picture.
 
-The footer, evidence links and AI prompt reference `design/portfolio-v3`. Review those links before a branch rename or merge.
+The footer, evidence links and AI prompt reference `design/portfolio-v4`. Review those links before a branch rename or merge.
+
+## Check V4
+
+Run `node tools/check-v4.cjs Gurpreet-Portfolio-V4.html` with Node.js and jsdom available after building the standalone file. The test exercises audience paths, studio controls, leadership and incident decisions, radar links, downloads and V3 project controls. It uses mock GitHub responses and a simulated network failure. It does not send requests or test visual layout.
